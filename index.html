@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <!-- Metadata viewport agar tata letak responsif di ponsel, tablet, dan desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif PJOK Kelas X — Keterampilan Taktis</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Google Font Inter untuk keterbacaan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi tema warna lapangan olahraga dan aksen taktik
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pitch: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            tactic: {
+              blue: '#1d4ed8',
+              blueLight: '#eff6ff',
+              orange: '#ea580c',
+              orangeLight: '#fff7ed',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya khusus tambahan untuk garis lapangan, animasi halus, dan mode cetak */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Pola garis halus menyerupai permukaan lapangan olahraga */
+    .pitch-pattern {
+      background-color: #047857;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Scrollbar rapi untuk navigasi samping di layar besar */
+    .nav-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .nav-scroll::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+
+    /* Penyesuaian saat cetak ringkasan / LKPD */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Kotak Pesan Notifikasi (Pengganti alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-xl border border-slate-700 flex items-start gap-3 transition-all duration-300" role="status" aria-live="polite">
+    <span id="toast-icon" class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-sm">✓</span>
+    <div class="text-sm leading-snug" id="toast-message">Pesan tersimpan.</div>
+  </div>
+
+  <!-- Header Utama Bernuansa Lapangan Olahraga -->
+  <header class="pitch-pattern text-white shadow-lg border-b-4 border-amber-400 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm px-3.5 py-1 text-xs font-semibold tracking-wide text-emerald-100 mb-2">
+            <span>PJOK SMA KELAS X</span>
+            <span>•</span>
+            <span>KURIKULUM MERDEKA / PEMBELAJARAN MENDALAM</span>
+            <span>•</span>
+            <span class="text-amber-300">GBL • TGfU • PBL</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+            Keterampilan Taktis dalam Permainan Olahraga
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-base text-emerald-50 max-w-3xl">
+            Media pembelajaran interaktif berbasis praktik lapangan untuk membaca ruang, mengambil keputusan cerdas, bekerja sama dalam tim, dan mengevaluasi strategi permainan.
+          </p>
+        </div>
+
+        <!-- Ringkasan Progres Belajar & Tombol Akses Cepat -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-slate-950/35 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Bagian Aktif</div>
+            <div class="text-base sm:text-lg font-bold text-white">
+              <span id="header-section-num">1</span> <span class="text-emerald-200 font-normal text-sm">/ 17</span>
+            </div>
+          </div>
+          <button type="button" onclick="jumpToSection(13)" class="rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 shadow transition cursor-pointer">
+            Buka LKPD Siswa
+          </button>
+          <button type="button" onclick="jumpToSection(15)" class="rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-xs sm:text-sm px-4 py-3 shadow border border-blue-400/40 transition cursor-pointer">
+            Evaluasi & Kuis
+          </button>
+        </div>
+      </div>
+
+      <!-- Bilah Navigasi Cepat Top Tabs (Mudah di-scroll di HP maupun Tablet) -->
+      <nav aria-label="Navigasi Cepat 17 Bagian" class="mt-5 pt-4 border-t border-white/15">
+        <div id="top-tabs" class="flex items-center gap-1.5 overflow-x-auto nav-scroll pb-1">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama: Sidebar Daftar Isi + Konten Interaktif -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Sidebar Navigasi (Desktop Sticky, Mobile Collapsible) -->
+      <aside class="lg:col-span-4 xl:col-span-3 no-print">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden lg:sticky lg:top-6">
+          <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Daftar Isi Pembelajaran</h2>
+              <p class="text-xs text-slate-300 mt-0.5">17 Bagian Sistematis & Praktis</p>
+            </div>
+            <button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold text-white cursor-pointer">
+              Menu
+            </button>
+          </div>
+
+          <div id="sidebar-list-container" class="p-2.5 max-h-[72vh] overflow-y-auto nav-scroll hidden lg:block">
+            <ul id="sidebar-toc" class="space-y-1">
+              <!-- Diisi otomatis via JavaScript -->
+            </ul>
+          </div>
+
+          <!-- Kotak Info Singkat Guru & Siswa -->
+          <div class="p-4 bg-emerald-50/80 border-t border-emerald-100 text-xs text-slate-700 space-y-1.5">
+            <div class="font-bold text-emerald-900 flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+              Tips Penggunaan di Lapangan
+            </div>
+            <p class="leading-relaxed">
+              Gunakan tombol <strong>Sebelumnya</strong> dan <strong>Selanjutnya</strong> di bagian bawah setiap kartu, atau klik langsung nomor bagian di atas.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Area Konten Utama -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-6">
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 1: IDENTITAS PEMBELAJARAN                                      -->
+        <!-- ===================================================================== -->
+        <section id="section-1" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 01 dari 17</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Identitas Pembelajaran</h2>
+            </div>
+            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">Dapat Disesuaikan Guru</span>
+          </div>
+
+          <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Rancangan pembelajaran ini disusun agar guru PJOK mudah menyesuaikan alokasi jam pelajaran dan ketersediaan sarana olahraga sekolah, tanpa mengurangi inti praktik keterampilan taktis di lapangan.
+          </p>
+
+          <!-- Grid Identitas Tetap -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Jenjang & Kelas</div>
+              <div class="text-base font-bold text-slate-900 mt-1">SMA / MA — Kelas X</div>
+              <div class="text-xs text-slate-600 mt-1">Fase E (Remaja usia 15–17 tahun)</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Mata Pelajaran</div>
+              <div class="text-base font-bold text-slate-900 mt-1">PJOK</div>
+              <div class="text-xs text-slate-600 mt-1">Pendidikan Jasmani, Olahraga, dan Kesehatan</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Materi Pokok</div>
+              <div class="text-base font-bold text-emerald-950 mt-1">Keterampilan Taktis</div>
+              <div class="text-xs text-emerald-800 mt-1">Menyerang, bertahan, ruang, & keputusan</div>
+            </div>
+          </div>
+
+          <!-- Kolom yang Dapat Disesuaikan Guru (Alokasi Waktu & Sarana Sekolah) -->
+          <div class="mt-6 rounded-2xl bg-blue-50/70 border border-blue-200 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-blue-950">Penyesuaian Guru: Alokasi Waktu & Sarana Sekolah</h3>
+              <button type="button" onclick="saveTeacherIdentity()" class="rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold px-3.5 py-2 transition cursor-pointer no-print">
+                Simpan Penyesuaian Guru
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="input-alokasi-waktu" class="block text-xs font-bold text-blue-900 mb-1.5">
+                  Alokasi Waktu (Sesuaikan dengan jadwal sekolah)
+                </label>
+                <input id="input-alokasi-waktu" type="text" value="2 Pertemuan x 3 JP (@45 menit) — 6 JP" oninput="syncIdentityPreview()" class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="input-sarana-sekolah" class="block text-xs font-bold text-blue-900 mb-1.5">
+                  Sarana & Prasarana Tersedia di Sekolah
+                </label>
+                <input id="input-sarana-sekolah" type="text" value="Lapangan serbaguna/rumput, bola sepak/basket/voli, shuttlecock & raket, cone, peluit, papan taktik/LKPD" oninput="syncIdentityPreview()" class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+            <div id="identity-preview-badge" class="mt-3 text-xs text-blue-900 bg-white/80 rounded-xl px-3.5 py-2 border border-blue-100">
+              <strong>Rencana Aktif:</strong> <span id="preview-waktu-text">2 Pertemuan x 3 JP (@45 menit) — 6 JP</span> | <strong>Sarana:</strong> <span id="preview-sarana-text">Lapangan serbaguna/rumput, bola sepak/basket/voli, shuttlecock & raket, cone, peluit, papan taktik/LKPD</span>
+            </div>
+          </div>
+
+          <!-- Pendekatan, Metode, dan Media Pembelajaran -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 p-4">
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Pendekatan Pembelajaran Mendalam</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-emerald-600 shrink-0"></span>
+                  <span><strong>Memahami:</strong> Mengenal konsep taktik, ruang, dan perbedaan teknik vs taktik.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-blue-600 shrink-0"></span>
+                  <span><strong>Mengaplikasikan:</strong> Mempraktikkan taktik dalam permainan modifikasi & studi kasus.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span><strong>Merefleksikan:</strong> Mengevaluasi keputusan, kerja sama, dan sportivitas tim.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4">
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Metode Pembelajaran</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold px-2.5 py-1">Game Based Learning</span>
+                <span class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold px-2.5 py-1">TGfU (Teaching Games for Understanding)</span>
+                <span class="rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold px-2.5 py-1">Demonstrasi</span>
+                <span class="rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold px-2.5 py-1">Diskusi Kelompok</span>
+                <span class="rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold px-2.5 py-1">Praktik Langsung</span>
+                <span class="rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold px-2.5 py-1">Problem Based Learning</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4">
+              <h3 class="text-sm font-bold text-slate-900 mb-2">Media & Sarana Utama</h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>• Video cuplikan pertandingan olahraga</li>
+                <li>• Diagram posisi & pergerakan pemain</li>
+                <li>• Bola sesuai cabang olahraga (sepak bola, basket, voli, bulu tangkis/raket-kok)</li>
+                <li>• Cone atau penanda lapangan & rompi/bib</li>
+                <li>• Peluit & Lembar Kerja Peserta Didik (LKPD)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 2: CAPAIAN PEMBELAJARAN                                        -->
+        <!-- ===================================================================== -->
+        <section id="section-2" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 02 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Capaian Pembelajaran (CP)</h2>
+
+          <div class="mt-5 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 text-white p-5 sm:p-6 shadow-sm">
+            <div class="text-xs uppercase tracking-wider font-bold text-emerald-200">Rumusan Capaian Pembelajaran Fase E (Kelas X)</div>
+            <p class="mt-2 text-lg sm:text-2xl font-extrabold leading-snug">
+              “Peserta didik memahami dan mempraktikkan keterampilan taktis.”
+            </p>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Makna “Memahami”</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                Siswa mampu mengenali tujuan taktik menyerang dan bertahan, membaca ruang kosong serta pergerakan lawan, membedakan teknik dan taktik, serta memilih keputusan yang tepat sesuai situasi permainan.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Makna “Mempraktikkan”</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                Siswa mampu menerapkan taktik secara nyata dalam permainan sederhana/modifikasi maupun simulasi pertandingan, berkomunikasi dengan rekan setim, dan mengevaluasi strategi secara sportif.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 3: TUJUAN PEMBELAJARAN                                         -->
+        <!-- ===================================================================== -->
+        <section id="section-3" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 03 dari 17</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Tujuan Pembelajaran (8 TP)</h2>
+            </div>
+            <span id="tp-checked-count" class="text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-xl">
+              0 / 8 Target Tercapai
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">
+            Berikut 8 tujuan pembelajaran yang menjadi arah kegiatan kelas dan praktik lapangan. Kamu dapat mencentang target yang sudah kamu pahami.
+          </p>
+
+          <div id="tp-list" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 4: PERTANYAAN PEMANTIK                                         -->
+        <!-- ===================================================================== -->
+        <section id="section-4" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1">Bagian 04 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Pertanyaan Pemantik</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Sebelum masuk ke teori dan permainan, coba jawab pertanyaan berikut di dalam hati atau diskusikan bersama teman sebangkumu. Klik “Lihat Ide Jawaban” untuk membandingkan gagasan.
+          </p>
+
+          <div id="trigger-questions-container" class="mt-5 space-y-4">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 5: PETA KONSEP                                                 -->
+        <!-- ===================================================================== -->
+        <section id="section-5" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 05 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Peta Konsep Interaktif</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Klik salah satu simpul konsep di bawah ini untuk melihat penjelasan singkat dan hubungannya dalam permainan olahraga.
+          </p>
+
+          <!-- Simpul Peta Konsep -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="concept-nodes">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+
+          <!-- Panel Penjelasan Konsep Terpilih -->
+          <div id="concept-detail-box" class="mt-5 rounded-2xl bg-slate-900 text-white p-5 border border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Detail Konsep Terpilih</span>
+              <span id="concept-badge" class="text-xs bg-white/10 px-2.5 py-1 rounded-full text-slate-200">Inti Materi</span>
+            </div>
+            <h3 id="concept-detail-title" class="text-lg font-extrabold mt-2">Pengertian Keterampilan Taktis</h3>
+            <p id="concept-detail-desc" class="mt-1.5 text-sm text-slate-200 leading-relaxed">
+              Kemampuan pemain atau tim membaca situasi permainan, memanfaatkan ruang, dan memilih tindakan yang paling efektif untuk mencetak poin/gol sekaligus mencegah lawan mencetak poin/gol.
+            </p>
+            <div id="concept-detail-link" class="mt-3 text-xs text-amber-300 font-medium">
+              Keterkaitan: Menjadi dasar saat menentukan apakah harus mengoper, menggiring, menembak, atau bergeser menjaga ruang.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 6: PENGERTIAN KETERAMPILAN TAKTIS                              -->
+        <!-- ===================================================================== -->
+        <section id="section-6" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 06 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Pengertian Keterampilan Taktis</h2>
+
+          <div class="mt-4 rounded-2xl bg-emerald-50 border-l-4 border-emerald-600 p-5">
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">Bahasa Sederhana untuk Anak SMA</h3>
+            <p class="mt-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+              <strong>Keterampilan taktis</strong> adalah <em>“otak” saat bermain olahraga</em>—yaitu kemampuan membaca situasi di lapangan, melihat ruang kosong, lalu memutuskan aksi paling tepat bersama tim agar menang atau tidak kebobolan. Kalau teknik itu soal <em>cara menggerakkan tubuh/alat</em>, maka taktik itu soal <em>keputusan cerdas di waktu dan tempat yang pas</em>.
+            </p>
+          </div>
+
+          <h3 class="mt-6 text-base sm:text-lg font-bold text-slate-900">Contoh Situasi Nyata di Lapangan</h3>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 p-4 hover:border-emerald-400 transition">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Sepak Bola</div>
+              <p class="mt-1 text-sm text-slate-700 leading-relaxed">
+                Dua bek lawan mengepung pembawa bola di tengah. Alih-alih memaksakan dribel menembus dua orang, pemain mengoper cepat ke sayap yang kosong lalu berlari membuka ruang ke depan.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition">
+              <div class="text-xs font-bold text-blue-700 uppercase">Bola Basket</div>
+              <p class="mt-1 text-sm text-slate-700 leading-relaxed">
+                Saat lawan menerapkan penjagaan ketat satu lawan satu, pemain melakukan <em>cut</em> ke area kosong di bawah ring setelah memberi umpan agar mendapat peluang tembakan mudah.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 hover:border-amber-400 transition">
+              <div class="text-xs font-bold text-amber-700 uppercase">Bola Voli</div>
+              <p class="mt-1 text-sm text-slate-700 leading-relaxed">
+                Bloker lawan melompat tinggi di depan net. Penyerang memilih <em>tipping</em> atau penempatan bola ke sudut belakang yang kosong daripada memukul keras lurus ke arah blok lawan.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 hover:border-purple-400 transition">
+              <div class="text-xs font-bold text-purple-700 uppercase">Bulu Tangkis</div>
+              <p class="mt-1 text-sm text-slate-700 leading-relaxed">
+                Lawan terdorong jauh ke sudut belakang lapangan. Pemain mengarahkan <em>dropshot</em> pelan ke depan net agar lawan kesulitan mengembalikan kok dengan serangan tajam.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 7: PERBEDAAN TEKNIK DAN TAKTIK                                 -->
+        <!-- ===================================================================== -->
+        <section id="section-7" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1">Bagian 07 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Perbedaan Keterampilan Teknik dan Taktik</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Pemain yang jago teknik belum tentu otomatis jago taktik jika sering salah memilih keputusan. Sebaliknya, taktik yang bagus akan jauh lebih efektif jika ditopang teknik dasar yang cukup.
+          </p>
+
+          <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3.5 font-bold">Aspek Pembeda</th>
+                  <th class="p-3.5 font-bold bg-blue-900/60">Keterampilan Teknik</th>
+                  <th class="p-3.5 font-bold bg-emerald-900/60">Keterampilan Taktik</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Fokus Utama</td>
+                  <td class="p-3.5 text-slate-700"><strong>Bagaimana</strong> melakukan gerakan fisik/alat secara benar dan efisien.</td>
+                  <td class="p-3.5 text-slate-700"><strong>Kapan, ke mana, dan mengapa</strong> memilih gerakan tertentu sesuai situasi.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Pertanyaan Kunci</td>
+                  <td class="p-3.5 text-slate-700">“Apakah posisi kaki, ayunan lengan, dan perkenaan bola sudah benar?”</td>
+                  <td class="p-3.5 text-slate-700">“Apakah lebih baik oper, tembak, atau bertahan ke area kosong sekarang?”</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Contoh Sepak Bola</td>
+                  <td class="p-3.5 text-slate-700"><em>Passing</em> menggunakan kaki bagian dalam dengan arah dan kekuatan pas.</td>
+                  <td class="p-3.5 text-slate-700">Memilih mengoper ke teman bebas di sisi kiri karena bek lawan menumpuk di kanan.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Contoh Bulu Tangkis</td>
+                  <td class="p-3.5 text-slate-700">Memukul <em>smash</em> dengan kontak kok di depan atas kepala.</td>
+                  <td class="p-3.5 text-slate-700">Mengarahkan <em>smash</em> ke arah tubuh/kaki lawan yang sedang tidak seimbang.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mini Latihan Membedakan Teknik vs Taktik -->
+          <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Cek Cepat: Ini Termasuk Teknik atau Taktik?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Klik tombol jawaban pada tiap pernyataan berikut:</p>
+            <div id="tech-tactic-quiz" class="mt-3 space-y-2.5">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 8: PRINSIP MENYERANG DAN BERTAHAN                              -->
+        <!-- ===================================================================== -->
+        <section id="section-8" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 08 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Prinsip Dasar Strategi Menyerang & Bertahan</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Seluruh materi pokok keterampilan taktis terangkum dalam prinsip-prinsip berikut, lengkap dengan tujuan, kesalahan pemula yang sering terjadi, serta alternatif solusinya.
+          </p>
+
+          <!-- Filter Kategori Prinsip -->
+          <div class="mt-4 flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="filterPrinciples('all')" id="btn-prin-all" class="prin-filter-btn rounded-xl bg-slate-900 text-white text-xs font-bold px-3.5 py-2 cursor-pointer">
+              Semua Prinsip (7)
+            </button>
+            <button type="button" onclick="filterPrinciples('attack')" id="btn-prin-attack" class="prin-filter-btn rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+              Fokus Menyerang & Ruang
+            </button>
+            <button type="button" onclick="filterPrinciples('defense')" id="btn-prin-defense" class="prin-filter-btn rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+              Fokus Bertahan & Wilayah
+            </button>
+            <button type="button" onclick="filterPrinciples('team')" id="btn-prin-team" class="prin-filter-btn rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+              Keputusan, Komunikasi & Evaluasi
+            </button>
+          </div>
+
+          <div id="principles-container" class="mt-5 space-y-4">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 9: CONTOH STRATEGI DALAM BERBAGAI CABANG OLAHRAGA             -->
+        <!-- ===================================================================== -->
+        <section id="section-9" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1">Bagian 09 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Contoh Strategi dalam Berbagai Cabang Olahraga</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Pilih cabang olahraga di bawah untuk melihat strategi menyerang, bertahan, situasi nyata, kesalahan pemula, dan alternatif strategi.
+          </p>
+
+          <!-- Tab Cabang Olahraga -->
+          <div id="sport-tabs-sec9" class="mt-4 flex flex-wrap gap-2 no-print">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+
+          <div id="sport-detail-sec9" class="mt-5">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 10: ILUSTRASI POSISI DAN PERGERAKAN PEMAIN (INTERAKTIF)        -->
+        <!-- ===================================================================== -->
+        <section id="section-10" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 10 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Ilustrasi Posisi & Pergerakan Pemain (Papan Taktik)</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Pilih cabang olahraga dan skenario taktik untuk melihat diagram posisi pemain, arah umpan/pergerakan, serta zona ruang kosong. Klik pada pemain atau zona di papan untuk membaca catatan taktiknya.
+          </p>
+
+          <!-- Kontrol Cabang Olahraga & Skenario -->
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 no-print">
+            <div>
+              <label for="diagram-sport-select" class="block text-xs font-bold text-slate-700 mb-1">Cabang Olahraga</label>
+              <select id="diagram-sport-select" onchange="updateTacticalDiagram()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="football">Sepak Bola</option>
+                <option value="basketball">Bola Basket</option>
+                <option value="volleyball">Bola Voli</option>
+                <option value="badminton">Bulu Tangkis (Ganda / Taktik Lapangan)</option>
+              </select>
+            </div>
+            <div>
+              <label for="diagram-scenario-select" class="block text-xs font-bold text-slate-700 mb-1">Skenario Taktis</label>
+              <select id="diagram-scenario-select" onchange="updateTacticalDiagram()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="attack">Strategi Menyerang</option>
+                <option value="space">Mencari & Memanfaatkan Ruang Kosong</option>
+                <option value="defense">Strategi Bertahan & Menjaga Wilayah</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Papan Taktik SVG Interaktif -->
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden border-2 border-emerald-900 shadow-inner bg-emerald-700">
+                <svg id="tactical-svg" viewBox="0 0 600 380" class="w-full h-auto block select-none" role="img" aria-label="Diagram Posisi dan Pergerakan Pemain">
+                  <!-- Diisi & digambar ulang via JavaScript -->
+                </svg>
+              </div>
+              <!-- Legenda Papan Taktik -->
+              <div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-slate-700">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-400 border border-slate-900 inline-block"></span> Pemain Tim Kita</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-rose-500 border border-white inline-block"></span> Pemain Lawan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-3 rounded bg-sky-300/60 border border-sky-200 inline-block"></span> Ruang Kosong / Target</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-5 h-0.5 bg-amber-300 inline-block"></span> Arah Gerak / Umpan</span>
+              </div>
+            </div>
+
+            <!-- Keterangan Taktis & Interaksi Klik Elemen -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700" id="diagram-subtitle">Skenario Taktis</div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1" id="diagram-title">Judul Diagram</h3>
+                <p class="mt-1.5 text-sm text-slate-700 leading-relaxed" id="diagram-desc">Deskripsi diagram.</p>
+              </div>
+
+              <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Catatan Elemen / Pemain Terpilih</div>
+                <p id="diagram-selected-info" class="mt-1.5 text-sm text-blue-950 leading-relaxed">
+                  Klik lingkaran pemain atau area ruang kosong pada papan taktik untuk melihat peran taktisnya.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Alternatif Taktik Bila Terbaca Lawan</div>
+                <p id="diagram-alternative" class="mt-1.5 text-sm text-amber-950 leading-relaxed">
+                  Alternatif strategi ditampilkan di sini.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 11: SKENARIO STUDI KASUS PERMAINAN (PBL)                      -->
+        <!-- ===================================================================== -->
+        <section id="section-11" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block rounded-full bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1">Bagian 11 dari 17</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Skenario Studi Kasus Permainan (Problem Based Learning)</h2>
+            </div>
+            <span id="case-score-badge" class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+              Keputusan Tepat: 0 / 4 Kasus
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">
+            Hadapi situasi nyata di lapangan! Pilih opsi keputusan taktis yang paling tepat untuk melihat analisis alasan taktis, alternatif strategi, dan risiko jika melakukan kesalahan pemula.
+          </p>
+
+          <div id="case-studies-container" class="mt-5 space-y-5">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 12: LANGKAH-LANGKAH AKTIVITAS PRAKTIK                          -->
+        <!-- ===================================================================== -->
+        <section id="section-12" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 12 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Langkah-Langkah Aktivitas Praktik Lapangan</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Rangkaian 7 aktivitas praktik dirancang bertahap agar seluruh siswa—baik yang sudah mahir maupun baru belajar—dapat terlibat aktif, aman, dan sportif.
+          </p>
+
+          <!-- Penyesuaian Tingkat Kemampuan Fisik & Pengalaman Siswa -->
+          <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Diferensiasi Aktivitas di Lapangan</div>
+              <div class="text-sm font-bold text-slate-900">Sesuaikan tingkat tantangan dengan pengalaman & kondisi fisik siswa:</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setPracticeLevel('pemula')" id="lvl-pemula" class="lvl-btn rounded-xl bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Pemula / Dasar
+              </button>
+              <button type="button" onclick="setPracticeLevel('menengah')" id="lvl-menengah" class="lvl-btn rounded-xl bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Menengah / Campuran
+              </button>
+              <button type="button" onclick="setPracticeLevel('mahir')" id="lvl-mahir" class="lvl-btn rounded-xl bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Mahir / Intensitas Tinggi
+              </button>
+            </div>
+          </div>
+
+          <div id="practice-steps-container" class="mt-5 space-y-4">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+
+          <!-- Keselamatan & Sportivitas Lapangan -->
+          <div class="mt-6 rounded-2xl bg-rose-50 border border-rose-200 p-4 sm:p-5">
+            <h3 class="text-base font-extrabold text-rose-950">Keselamatan Olahraga & Sportivitas (Wajib Diterapkan)</h3>
+            <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-rose-950">
+              <ul class="space-y-1.5">
+                <li>• Lakukan pemanasan dinamis dan mobilitas sendi sebelum bermain serta pendinginan setelahnya.</li>
+                <li>• Perhatikan jarak aman antar-pemain, batas cone, dan kondisi permukaan lapangan (licin/berlubang).</li>
+                <li>• Hindari kontak fisik berbahaya, dorongan kasar, atau tekel yang membahayakan lawan.</li>
+              </ul>
+              <ul class="space-y-1.5">
+                <li>• Junjung tinggi sportivitas: terima keputusan wasit/teman dengan lapang dada dan hindari provokasi.</li>
+                <li>• Gunakan komunikasi yang saling menyemangati (bukan menyalahkan saat teman salah oper/jatuh).</li>
+                <li>• Segera lapor ke guru jika merasa pusing, sesak napas, nyeri sendi, atau kelelahan berlebih.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 13: LKPD PESERTA DIDIK                                         -->
+        <!-- ===================================================================== -->
+        <section id="section-13" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1">Bagian 13 dari 17</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">LKPD Peserta Didik (Interaktif)</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="saveLkpdData()" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Simpan Isian
+              </button>
+              <button type="button" onclick="copyLkpdSummary()" class="rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Salin Ringkasan
+              </button>
+              <button type="button" onclick="downloadLkpdTxt()" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Unduh (.TXT)
+              </button>
+              <button type="button" onclick="window.print()" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Cetak
+              </button>
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">
+            Isi Lembar Kerja Peserta Didik berikut secara individu atau berkelompok saat diskusi dan praktik lapangan. Isian tersimpan otomatis di peramban perangkatmu.
+          </p>
+
+          <form id="lkpd-form" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="lkpd-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama / Anggota Kelompok</label>
+                <input id="lkpd-nama" type="text" placeholder="Contoh: Kelompok 2 (Raka, Nia, Daffa...)" class="lkpd-field w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="lkpd-kelas" class="block text-xs font-bold text-slate-700 mb-1">Kelas & Cabang Olahraga</label>
+                <input id="lkpd-kelas" type="text" placeholder="Contoh: X-3 / Bola Basket atau Sepak Bola" class="lkpd-field w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="lkpd-tanggal" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Praktik</label>
+                <input id="lkpd-tanggal" type="date" class="lkpd-field w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+
+            <div>
+              <label for="lkpd-masalah" class="block text-xs font-bold text-slate-700 mb-1">
+                1. Identifikasi Masalah Permainan (Situasi sulit/ruang sempit/tekanan lawan yang kalian temui)
+              </label>
+              <textarea id="lkpd-masalah" rows="2" placeholder="Tuliskan masalah taktis yang terjadi saat bermain..." class="lkpd-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label for="lkpd-rencana" class="block text-xs font-bold text-slate-700 mb-1">
+                2. Rencana Taktik Tim (Strategi menyerang, mencari ruang, bertahan, dan pembagian peran/komunikasi)
+              </label>
+              <textarea id="lkpd-rencana" rows="3" placeholder="Contoh: Bergerak tanpa bola ke ruang kosong, memberi umpan ke sisi yang bebas, lalu cepat mundur menutup jalur tengah saat kehilangan bola..." class="lkpd-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label for="lkpd-pengamatan" class="block text-xs font-bold text-slate-700 mb-1">
+                3. Hasil Pengamatan Saat Permainan (Keputusan tepat yang berhasil & kesalahan pemula yang muncul)
+              </label>
+              <textarea id="lkpd-pengamatan" rows="3" placeholder="Catat momen saat taktik berhasil atau saat tim terlalu menumpuk di satu titik..." class="lkpd-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label for="lkpd-evaluasi" class="block text-xs font-bold text-slate-700 mb-1">
+                4. Evaluasi & Alternatif Strategi Berikutnya
+              </label>
+              <textarea id="lkpd-evaluasi" rows="2" placeholder="Strategi apa yang akan dipertahankan dan apa alternatifnya jika lawan mengubah pola?" class="lkpd-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+          </form>
+
+          <!-- Pratinjau Ringkasan LKPD -->
+          <div class="mt-5 rounded-2xl bg-slate-900 text-slate-100 p-4 sm:p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Ringkasan LKPD Siap Salin / Unduh</div>
+            <pre id="lkpd-summary-preview" class="whitespace-pre-wrap text-xs leading-relaxed font-mono text-slate-200"></pre>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 14: SIMULASI PERTANDINGAN                                      -->
+        <!-- ===================================================================== -->
+        <section id="section-14" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 14 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Simulasi Pertandingan Antarkelompok</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Pertandingan simulasi menggunakan aturan modifikasi agar fokus utama tertuju pada <strong>keterampilan taktis</strong>, ruang, pengambilan keputusan, dan kerja sama—bukan sekadar adu fisik atau dominasi 1–2 pemain bintang.
+          </p>
+
+          <!-- Aturan Modifikasi & Indikator Keberhasilan -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+              <h3 class="font-bold text-emerald-950 text-sm sm:text-base">Aturan Modifikasi Fokus Taktis</h3>
+              <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-800">
+                <li>• <strong>Durasi Singkat & Rotasi:</strong> 6–8 menit per laga agar seluruh kelompok mendapat giliran main dan mengamati.</li>
+                <li>• <strong>Wajib Melibatkan Tim:</strong> Minimal 2–3 operan/sentuhan tim sebelum tembakan/serangan akhir (disesuaikan cabor).</li>
+                <li>• <strong>Bonus Ruang/Keputusan:</strong> Poin/keuntungan tambahan bagi serangan terorganisir melalui ruang terbuka atau komunikasi jelas.</li>
+                <li>• <strong>Jeda Evaluasi (Time-Out Taktis):</strong> 1 menit jeda di tengah laga untuk berdiskusi memperbaiki posisi & penjagaan.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4">
+              <h3 class="font-bold text-blue-950 text-sm sm:text-base">Indikator Keberhasilan Simulasi</h3>
+              <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-800">
+                <li>• Pemain tanpa bola aktif mencari ruang kosong dan tidak menumpuk di sekitar pembawa bola.</li>
+                <li>• Keputusan mengoper, menembak, atau bertahan sesuai dengan tekanan lawan dan posisi teman.</li>
+                <li>• Transisi menyerang ke bertahan (dan sebaliknya) berlangsung cepat tanpa panik.</li>
+                <li>• Komunikasi verbal/isyarat jelas serta sikap sportif sepanjang pertandingan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Papan Skor & Checklist Pengamatan Autentik Simulasi -->
+          <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <h3 class="text-base font-extrabold text-slate-900">Papan Skor & Pengamatan Cepat Simulasi</h3>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Tim A -->
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <input id="team-a-name" type="text" value="Tim A (Biru)" class="font-extrabold text-blue-900 text-base bg-transparent border-b border-dashed border-slate-300 focus:outline-none focus:border-blue-600 w-40" />
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="changeTeamScore('A', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 cursor-pointer no-print">-</button>
+                    <span id="score-a" class="text-2xl font-extrabold text-blue-700 min-w-[2ch] text-center">0</span>
+                    <button type="button" onclick="changeTeamScore('A', 1)" class="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold text-white cursor-pointer no-print">+</button>
+                  </div>
+                </div>
+                <div class="mt-3 space-y-1.5 text-xs text-slate-700">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-blue-600" /> Memanfaatkan ruang kosong saat menyerang
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-blue-600" /> Komunikasi & kerja sama tim terlihat aktif
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-blue-600" /> Cepat kembali menjaga wilayah saat bertahan
+                  </label>
+                </div>
+              </div>
+
+              <!-- Tim B -->
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <input id="team-b-name" type="text" value="Tim B (Oranye)" class="font-extrabold text-orange-800 text-base bg-transparent border-b border-dashed border-slate-300 focus:outline-none focus:border-orange-600 w-40" />
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="changeTeamScore('B', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 cursor-pointer no-print">-</button>
+                    <span id="score-b" class="text-2xl font-extrabold text-orange-600 min-w-[2ch] text-center">0</span>
+                    <button type="button" onclick="changeTeamScore('B', 1)" class="w-8 h-8 rounded-lg bg-orange-600 hover:bg-orange-500 font-bold text-white cursor-pointer no-print">+</button>
+                  </div>
+                </div>
+                <div class="mt-3 space-y-1.5 text-xs text-slate-700">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-orange-600" /> Memanfaatkan ruang kosong saat menyerang
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-orange-600" /> Komunikasi & kerja sama tim terlihat aktif
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded text-orange-600" /> Cepat kembali menjaga wilayah saat bertahan
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex justify-end no-print">
+              <button type="button" onclick="resetMatchScore()" class="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer">
+                Reset Skor Laga
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 15: EVALUASI (10 PILIHAN GANDA & 5 SOAL URAIAN)                -->
+        <!-- ===================================================================== -->
+        <section id="section-15" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block rounded-full bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1">Bagian 15 dari 17</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Evaluasi Pembelajaran (10 Pilihan Ganda & 5 Uraian)</h2>
+            </div>
+            <div id="pg-score-display" class="text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 px-4 py-2 rounded-xl">
+              Skor PG: Belum Diperiksa
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">
+            Kerjakan 10 soal pilihan ganda di bawah lalu klik <strong>Periksa Jawaban PG</strong> untuk melihat nilai dan pembahasan. Pada bagian uraian, klik <strong>Tampilkan Kunci / Rubrik Acuan</strong> untuk memeriksa atau menilai jawaban.
+          </p>
+
+          <!-- Bagian A: 10 Soal Pilihan Ganda -->
+          <div class="mt-6">
+            <h3 class="text-lg font-extrabold text-slate-900 pb-2 border-b border-slate-200">A. Soal Pilihan Ganda (10 Butir)</h3>
+            <div id="pg-questions-container" class="mt-4 space-y-5">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3 no-print">
+              <button type="button" onclick="gradeMultipleChoice()" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-3 shadow cursor-pointer">
+                Periksa Jawaban PG
+              </button>
+              <button type="button" onclick="resetMultipleChoice()" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm px-4 py-3 border border-slate-300 cursor-pointer">
+                Ulangi Pilihan Ganda
+              </button>
+            </div>
+          </div>
+
+          <!-- Bagian B: 5 Soal Uraian -->
+          <div class="mt-9">
+            <h3 class="text-lg font-extrabold text-slate-900 pb-2 border-b border-slate-200">B. Soal Uraian / Esai (5 Butir)</h3>
+            <div id="essay-questions-container" class="mt-4 space-y-4">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 16: RUBRIK PENILAIAN PENGETAHUAN DAN KETERAMPILAN            -->
+        <!-- ===================================================================== -->
+        <section id="section-16" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 16 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Rubrik Penilaian Pengetahuan & Keterampilan</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Penilaian dilakukan secara autentik melalui pengamatan selama aktivitas/simulasi permainan, diskusi/studi kasus, LKPD, dan evaluasi tertulis.
+          </p>
+
+          <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3.5 font-bold w-44">Aspek Penilaian</th>
+                  <th class="p-3.5 font-bold bg-emerald-900/70">Sangat Baik (Skor 4)</th>
+                  <th class="p-3.5 font-bold bg-blue-900/60">Baik (Skor 3)</th>
+                  <th class="p-3.5 font-bold bg-amber-900/60">Cukup (Skor 2)</th>
+                  <th class="p-3.5 font-bold bg-rose-900/60">Perlu Bimbingan (Skor 1)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Pengetahuan: Konsep Taktik & Keputusan</td>
+                  <td class="p-3.5 text-slate-700">Menjelaskan konsep taktik, beda teknik-taktik, prinsip menyerang/bertahan, serta memilih keputusan paling tepat dengan alasan logis.</td>
+                  <td class="p-3.5 text-slate-700">Menjelaskan konsep taktik dan strategi dengan tepat serta menentukan keputusan yang sesuai pada sebagian besar situasi.</td>
+                  <td class="p-3.5 text-slate-700">Memahami dasar taktik namun masih ragu membedakan teknik-taktik atau kurang tepat pada beberapa keputusan.</td>
+                  <td class="p-3.5 text-slate-700">Belum mampu menjelaskan konsep taktis maupun alasan pemilihan keputusan permainan secara tepat.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Keterampilan: Ruang, Posisi & Gerak</td>
+                  <td class="p-3.5 text-slate-700">Konsisten mencari/memanfaatkan ruang kosong, bergerak tanpa bola secara efektif, dan menempati posisi menguntungkan.</td>
+                  <td class="p-3.5 text-slate-700">Cukup sering mencari ruang kosong dan mengatur posisi menyerang maupun bertahan sesuai arahan tim.</td>
+                  <td class="p-3.5 text-slate-700">Pergerakan ruang dan posisi masih bergantung pada arahan langsung atau terkadang menumpuk dengan teman.</td>
+                  <td class="p-3.5 text-slate-700">Jarang bergerak mencari ruang atau menempati posisi yang mendukung pola menyerang maupun bertahan.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Keterampilan: Bertahan, Kerja Sama & Komunikasi</td>
+                  <td class="p-3.5 text-slate-700">Menjaga lawan/wilayah secara disiplin, berkomunikasi jelas & positif, bekerja sama solid, serta menjunjung tinggi sportivitas.</td>
+                  <td class="p-3.5 text-slate-700">Mampu menjaga wilayah dan bekerja sama dengan baik serta menunjukkan komunikasi dan sikap sportif yang memadai.</td>
+                  <td class="p-3.5 text-slate-700">Penjagaan dan komunikasi masih kurang konsisten; kerja sama muncul saat diminta namun cukup sportif.</td>
+                  <td class="p-3.5 text-slate-700">Kurang memperhatikan penjagaan wilayah, komunikasi rendah, atau kurang menunjukkan sikap sportif saat bermain.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50">Evaluasi & Refleksi Strategi</td>
+                  <td class="p-3.5 text-slate-700">Mengevaluasi kekuatan/kesalahan taktis tim secara tajam dan merumuskan alternatif strategi yang realistis.</td>
+                  <td class="p-3.5 text-slate-700">Mampu mengidentifikasi kesalahan utama tim dan memberi usulan perbaikan strategi yang cukup tepat.</td>
+                  <td class="p-3.5 text-slate-700">Evaluasi masih bersifat umum dan alternatif strategi belum sepenuhnya menjawab masalah permainan.</td>
+                  <td class="p-3.5 text-slate-700">Belum mampu mengevaluasi jalannya strategi permainan maupun merumuskan perbaikan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700">
+            <strong>Rumus Nilai Akhir (Skala 0–100):</strong> <code>(Total Skor Diperoleh / Skor Maksimal) × 100</code>. Kriteria ketuntasan disesuaikan dengan kesepakatan satuan pendidikan.
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 17: REFLEKSI DAN KESIMPULAN                                    -->
+        <!-- ===================================================================== -->
+        <section id="section-17" class="learning-section bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 print-card">
+          <span class="inline-block rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1">Bagian 17 dari 17</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Refleksi Pembelajaran Mendalam & Kesimpulan</h2>
+
+          <!-- Refleksi 3 Tahap: Memahami, Mengaplikasikan, Merefleksikan -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+              <label for="ref-memahami" class="block text-sm font-extrabold text-emerald-950">1. Refleksi Memahami</label>
+              <p class="text-xs text-emerald-900 mt-0.5 mb-2">Hal baru apa yang paling kamu pahami tentang taktik & ruang?</p>
+              <textarea id="ref-memahami" rows="3" placeholder="Tuliskan pemahaman barumu..." class="w-full rounded-xl border border-emerald-200 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+            <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4">
+              <label for="ref-mengaplikasi" class="block text-sm font-extrabold text-blue-950">2. Refleksi Mengaplikasikan</label>
+              <p class="text-xs text-blue-900 mt-0.5 mb-2">Situasi permainan mana yang paling menantang saat praktik?</p>
+              <textarea id="ref-mengaplikasi" rows="3" placeholder="Tuliskan pengalaman praktikmu..." class="w-full rounded-xl border border-blue-200 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+              <label for="ref-merefleksi" class="block text-sm font-extrabold text-amber-950">3. Refleksi Merefleksikan</label>
+              <p class="text-xs text-amber-900 mt-0.5 mb-2">Komitmen taktik & sportivitas apa yang akan kamu lakukan selanjutnya?</p>
+              <textarea id="ref-merefleksi" rows="3" placeholder="Tuliskan komitmen perbaikanmu..." class="w-full rounded-xl border border-amber-200 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4 flex justify-end no-print">
+            <button type="button" onclick="saveReflection()" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 cursor-pointer">
+              Simpan Refleksi Siswa
+            </button>
+          </div>
+
+          <!-- Kesimpulan Utama Materi -->
+          <div class="mt-6 rounded-2xl bg-slate-900 text-white p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-400">Kesimpulan Utama Keterampilan Taktis</h3>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <li>1. <strong>Keterampilan taktis</strong> menghubungkan pemahaman situasi, ruang, dan keputusan cerdas dengan tindakan nyata di lapangan.</li>
+              <li>2. <strong>Teknik</strong> menjawab <em>bagaimana</em> gerak dilakukan, sedangkan <strong>taktik</strong> menjawab <em>kapan, ke mana, dan mengapa</em> gerak dipilih.</li>
+              <li>3. Permainan yang efektif menuntut keseimbangan antara <strong>menyerang</strong> (menciptakan/memanfaatkan ruang, bergerak tanpa bola, operan tepat) dan <strong>bertahan</strong> (menjaga lawan/wilayah, menutup ruang, transisi cepat).</li>
+              <li>4. <strong>Komunikasi, kerja sama tim, evaluasi berkelanjutan, keselamatan, dan sportivitas</strong> adalah kunci keberhasilan bermain bersama.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Bar Navigasi Bawah (Sebelumnya & Selanjutnya) -->
+        <div class="flex items-center justify-between gap-4 pt-2 no-print">
+          <button type="button" id="btn-prev-section" onclick="navigateSection(-1)" class="rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-sm px-5 py-3 shadow-sm transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <span id="bottom-section-indicator" class="text-xs sm:text-sm font-semibold text-slate-500">
+            Bagian 1 dari 17
+          </span>
+          <button type="button" id="btn-next-section" onclick="navigateSection(1)" class="rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-3 shadow transition cursor-pointer">
+            Selanjutnya →
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-10 bg-slate-900 text-slate-300 py-6 px-4 text-center text-xs sm:text-sm no-print">
+    <div class="max-w-7xl mx-auto">
+      Media Pembelajaran Interaktif PJOK SMA Kelas X • Materi: <strong>Keterampilan Taktis</strong> • Berbasis Praktik Lapangan, TGfU, Game Based Learning & Problem Based Learning.
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: DATA PEMBELAJARAN, INTERAKSI, DIAGRAM, LKPD & EVALUASI      -->
+  <!-- ======================================================================= -->
+  <script>
+    // Daftar 17 bagian pembelajaran untuk navigasi top tabs dan sidebar
+    const SECTIONS_META = [
+      { id: 1, short: "01. Identitas", title: "Identitas Pembelajaran" },
+      { id: 2, short: "02. CP", title: "Capaian Pembelajaran" },
+      { id: 3, short: "03. Tujuan", title: "Tujuan Pembelajaran" },
+      { id: 4, short: "04. Pemantik", title: "Pertanyaan Pemantik" },
+      { id: 5, short: "05. Peta Konsep", title: "Peta Konsep" },
+      { id: 6, short: "06. Pengertian", title: "Pengertian Keterampilan Taktis" },
+      { id: 7, short: "07. Teknik vs Taktik", title: "Perbedaan Teknik dan Taktik" },
+      { id: 8, short: "08. Prinsip", title: "Prinsip Menyerang & Bertahan" },
+      { id: 9, short: "09. Contoh Cabor", title: "Contoh Strategi Cabang Olahraga" },
+      { id: 10, short: "10. Papan Taktik", title: "Ilustrasi Posisi & Pergerakan" },
+      { id: 11, short: "11. Studi Kasus", title: "Skenario Studi Kasus Permainan" },
+      { id: 12, short: "12. Praktik", title: "Langkah Aktivitas Praktik" },
+      { id: 13, short: "13. LKPD", title: "LKPD Peserta Didik" },
+      { id: 14, short: "14. Simulasi", title: "Simulasi Pertandingan" },
+      { id: 15, short: "15. Evaluasi", title: "Evaluasi (10 PG & 5 Uraian)" },
+      { id: 16, short: "16. Rubrik", title: "Rubrik Penilaian" },
+      { id: 17, short: "17. Refleksi", title: "Refleksi & Kesimpulan" }
+    ];
+
+    // 8 Tujuan Pembelajaran sesuai rencana
+    const TUJUAN_PEMBELAJARAN = [
+      "Peserta didik mampu menjelaskan pengertian keterampilan taktis dalam olahraga.",
+      "Peserta didik mampu membedakan keterampilan teknik dan keterampilan taktis.",
+      "Peserta didik mampu mengidentifikasi strategi menyerang dan bertahan.",
+      "Peserta didik mampu membaca situasi dan ruang dalam permainan.",
+      "Peserta didik mampu menentukan keputusan yang tepat dalam situasi permainan.",
+      "Peserta didik mampu mempraktikkan keterampilan taktis melalui permainan sederhana.",
+      "Peserta didik mampu bekerja sama dan berkomunikasi dalam tim.",
+      "Peserta didik mampu mengevaluasi strategi permainan yang telah dilakukan."
+    ];
+
+    // Pertanyaan pemantik interaktif
+    const PERTANYAAN_PEMANTIK = [
+      {
+        q: "Mengapa ada pemain yang tendangan atau operannya rapi saat latihan sendiri, tetapi sering kehilangan bola saat pertandingan berlangsung?",
+        hint: "Karena di pertandingan ada tekanan lawan, ruang yang berubah cepat, dan tuntutan membaca situasi serta mengambil keputusan di bawah tekanan waktu."
+      },
+      {
+        q: "Jika dua temanmu sama-sama menjaga lawan di satu sisi lapangan, di mana biasanya peluang terbaik untuk memulai serangan?",
+        hint: "Di sisi atau ruang kosong yang ditinggalkan lawan karena fokus mereka menumpuk di satu area."
+      },
+      {
+        q: "Saat timmu baru saja kehilangan bola di daerah serangan lawan, apa hal pertama yang harus dilakukan sebelum memikirkan menyerang lagi?",
+        hint: "Melakukan transisi bertahan cepat: menutup ruang tembak/umpan berbahaya dan mengatur posisi agar pertahanan tidak terbuka lebar."
+      }
+    ];
+
+    // Data simpul peta konsep interaktif
+    const CONCEPT_MAP_DATA = [
+      {
+        id: "pengertian",
+        label: "Pengertian Taktis",
+        tag: "Dasar Konsep",
+        color: "emerald",
+        desc: "Kemampuan membaca situasi permainan, melihat ruang, dan memilih tindakan yang efektif untuk meraih kemenangan serta mencegah lawan mencetak angka.",
+        link: "Keterkaitan: Menjadi payung utama seluruh keputusan pemain di lapangan."
+      },
+      {
+        id: "teknik-taktik",
+        label: "Teknik vs Taktik",
+        tag: "Pembeda Kunci",
+        color: "blue",
+        desc: "Teknik berfokus pada cara melakukan gerak secara benar; taktik berfokus pada kapan, ke mana, dan mengapa gerak itu dipilih menghadapi situasi tertentu.",
+        link: "Keterkaitan: Teknik adalah alat eksekusi, sedangkan taktik adalah arah penggunaan alat tersebut."
+      },
+      {
+        id: "serang-bertahan",
+        label: "Menyerang & Bertahan",
+        tag: "Dua Sisi Permainan",
+        color: "amber",
+        desc: "Menyerang bertujuan menciptakan peluang mencetak angka dengan aman; bertahan bertujuan membatasi ruang gerak lawan dan merebut penguasaan bola/area.",
+        link: "Keterkaitan: Keduanya saling bergantian melalui proses transisi cepat."
+      },
+      {
+        id: "ruang-posisi",
+        label: "Ruang & Posisi",
+        tag: "Spasial Lapangan",
+        color: "emerald",
+        desc: "Menciptakan dan memanfaatkan ruang kosong, mencari posisi menguntungkan, serta bergerak tanpa bola agar alur serangan terbuka dan wilayah tetap terlindungi.",
+        link: "Keterkaitan: Posisi yang baik memudahkan operan dan mempersempit sudut tembak lawan."
+      },
+      {
+        id: "keputusan-komunikasi",
+        label: "Keputusan & Komunikasi",
+        tag: "Eksekusi Tim",
+        color: "blue",
+        desc: "Membaca situasi secara cepat lalu memilih oper, tembak, atau bertahan, didukung panggilan/isyarat singkat dan kerja sama antarpemain.",
+        link: "Keterkaitan: Tanpa komunikasi, pemain mudah salah paham atau menabrak ruang teman."
+      },
+      {
+        id: "evaluasi",
+        label: "Evaluasi Strategi",
+        tag: "Refleksi & Perbaikan",
+        color: "amber",
+        desc: "Menilai efektivitas pola main setelah atau saat jeda permainan, mengenali kesalahan berulang, dan menyiapkan alternatif taktik.",
+        link: "Keterkaitan: Membuat tim terus beradaptasi saat lawan mengubah strategi."
+      }
+    ];
+
+    // Kuis cepat membedakan teknik vs taktik
+    const TECH_TACTIC_ITEMS = [
+      {
+        text: "Memilih mengoper bola ke sayap kanan karena dua bek tengah lawan menutup jalur tengah.",
+        answer: "Taktik",
+        reason: "Ini keputusan pemilihan arah berdasarkan bacaan situasi dan ruang lawan."
+      },
+      {
+        text: "Menempatkan kaki tumpu di samping bola dan mengayunkan kaki bagian dalam saat mengumpan.",
+        answer: "Teknik",
+        reason: "Ini berkaitan dengan cara melakukan mekanika gerak dasar secara tepat."
+      },
+      {
+        text: "Mengubah arah pukulan menjadi dropshot ke depan net karena lawan berdiri terlalu jauh di belakang.",
+        answer: "Taktik",
+        reason: "Memanfaatkan posisi lawan dengan memilih jenis pukulan yang paling menguntungkan."
+      }
+    ];
+
+    // 7 Prinsip materi pokok menyerang, bertahan, ruang, posisi, keputusan, komunikasi, evaluasi
+    const PRINCIPLES_DATA = [
+      {
+        cat: "attack",
+        badge: "Menyerang & Ruang",
+        title: "1. Menciptakan & Memanfaatkan Ruang",
+        goal: "Membuka jalur operan atau tembakan dengan menarik perhatian lawan keluar dari area sasaran.",
+        mistake: "Pemain berlari ke arah yang sama dengan pembawa bola sehingga ruang menjadi sempit dan mudah dijaga.",
+        alternative: "Lakukan pergerakan melebar (lebar lapangan) atau memotong ke ruang kosong di belakang garis pertahanan lawan."
+      },
+      {
+        cat: "attack",
+        badge: "Menyerang & Posisi",
+        title: "2. Mencari Posisi yang Menguntungkan",
+        goal: "Berada di sudut yang memudahkan menerima bola, melihat lapangan, serta memiliki opsi lanjutan.",
+        mistake: "Berdiri membelakangi arah serangan atau terhalang bayangan penjagaan lawan.",
+        alternative: "Atur orientasi tubuh terbuka (semi-terbuka) agar bisa melihat bola sekaligus arah depan/teman."
+      },
+      {
+        cat: "attack",
+        badge: "Menyerang & Gerak",
+        title: "3. Mengoper dan Bergerak Tanpa Bola",
+        goal: "Menjaga aliran bola tetap hidup dan menciptakan variasi serangan setelah bola dilepaskan.",
+        mistake: "Setelah mengoper, pemain diam mematung sehingga serangan mudah terbaca dan terhenti.",
+        alternative: "Terapkan prinsip 'oper lalu bergerak' (give-and-go / pass and move) ke ruang terbuka."
+      },
+      {
+        cat: "defense",
+        badge: "Bertahan & Wilayah",
+        title: "4. Menjaga Lawan dan Mempertahankan Wilayah",
+        goal: "Menghambat laju serangan lawan, melindungi area gawang/ring/lapangan sendiri, dan memaksa lawan membuat kesalahan.",
+        mistake: "Semua pemain mengejar satu bola saja sehingga sisi lain terbuka lebar tanpa penjagaan.",
+        alternative: "Bagi tanggung jawab menjaga pemain dan menutup jalur berbahaya (zona/compact defense) secara seimbang."
+      },
+      {
+        cat: "team",
+        badge: "Pengambilan Keputusan",
+        title: "5. Pengambilan Keputusan dalam Permainan",
+        goal: "Memilih aksi paling aman dan efektif (oper, dribel, tembak, tahan, atau buang/amankan) sesuai risiko dan peluang.",
+        mistake: "Memaksakan aksi sulit/berisiko tinggi saat ada opsi sederhana yang lebih menguntungkan.",
+        alternative: "Gunakan aturan sederhana: jika terbuka dan ada peluang baik manfaatkan; jika tertekan amankan ke ruang/teman bebas."
+      },
+      {
+        cat: "team",
+        badge: "Komunikasi & Kerja Sama",
+        title: "6. Komunikasi dan Kerja Sama Tim",
+        goal: "Menyelaraskan pergerakan antar-pemain melalui panggilan singkat, isyarat tangan, dan saling menutupi posisi.",
+        mistake: "Bermain sendiri-sendiri atau diam saja sehingga dua teman berebut bola yang sama.",
+        alternative: "Gunakan kata kunci singkat (misal: 'Kosong!', 'Jaga!', 'Oper!', 'Ganti!') dan saling melengkapi peran."
+      },
+      {
+        cat: "team",
+        badge: "Evaluasi Strategi",
+        title: "7. Evaluasi Strategi Permainan",
+        goal: "Mengukur keberhasilan rencana main dan menyesuaikan taktik ketika situasi atau kekuatan lawan berubah.",
+        mistake: "Terus memakai cara yang sama berkali-kali padahal selalu gagal dan terbaca lawan.",
+        alternative: "Lakukan evaluasi singkat saat jeda: pertahankan yang efektif, ubah pola serangan/bertahan yang buntu."
+      }
+    ];
+
+    // Data contoh strategi per cabang olahraga (Bagian 9)
+    const SPORTS_STRATEGY_DATA = {
+      football: {
+        name: "Sepak Bola",
+        attack: "Membangun serangan dengan umpan pendek cepat, membuka lebar lapangan melalui sayap, dan melakukan pergerakan tanpa bola ke ruang kosong di antara lini lawan.",
+        defense: "Merapatkan jarak antarlini (compact defense), menutup jalur operan ke tengah, serta melakukan transisi mundur cepat saat kehilangan bola.",
+        situation: "Lawan menekan tinggi di lini tengah. Tim mengalirkan bola ke bek sayap yang bebas lalu mengumpan lambung/mendatar ke gelandang yang lari ke ruang kosong.",
+        mistake: "Menggiring bola menembus kerumunan pemain di tengah atau menendang bola jauh tanpa arah saat tidak tertekan.",
+        alternative: "Jika sayap dijaga ketat, tarik bola kembali ke pengatur serangan lalu ubah arah permainan ke sisi yang berlawanan."
+      },
+      basketball: {
+        name: "Bola Basket",
+        attack: "Menggunakan pergerakan memotong ke area kosong (cut), memberi umpan ke teman yang bebas, dan menciptakan tembakan berkualitas dari jarak atau sudut terbuka.",
+        defense: "Menjaga posisi antara lawan dan ring, komunikasi saat terjadi pergantian penjagaan (switch), serta menguasai rebound setelah tembakan lawan.",
+        situation: "Penjagaan lawan sangat rapat di perimeter. Satu pemain melakukan fake/gerak tipu lalu cut ke area cat/kosong untuk menerima umpan.",
+        mistake: "Memaksakan tembakan terburu-buru saat dijaga ketat atau terlalu lama mendribel sambil menunduk.",
+        alternative: "Lakukan operan keluar (kick-out pass) ke penembak/teman yang berada di ruang terbuka atau ulangi set pergerakan."
+      },
+      volleyball: {
+        name: "Bola Voli",
+        attack: "Mengatur arah serangan ke area pertahanan lawan yang kosong atau lemah penjagaannya, memvariasikan pukulan keras dan penempatan bola (tip/drop).",
+        defense: "Mengatur posisi blok di depan net dan membagi area pertahanan belakang (cover) dengan komunikasi jelas agar bola tidak jatuh di ruang kosong.",
+        situation: "Dua pemain lawan membentuk blok tinggi di depan. Penyerang mengarahkan bola menyilang ke sudut belakang yang tidak terjangkau blok.",
+        mistake: "Memukul bola lurus ke arah blok lawan secara berulang atau bingung siapa yang mengambil bola di antara dua pemain.",
+        alternative: "Gunakan serangan tipuan (feint/penempatan) atau variasi tempo umpan agar blok lawan terlambat membaca arah serangan."
+      },
+      badminton: {
+        name: "Bulu Tangkis",
+        attack: "Mengontrol tempo permainan dan mengarahkan kok ke ruang kosong atau sudut jauh dari posisi lawan untuk memaksanya bergerak jauh dan mengembalikan bola tanggung.",
+        defense: "Menjaga posisi siap (ready position) dengan pusat gravitasi seimbang, mengembalikan kok tinggi/jauh ke belakang saat tertekan, dan menutup ruang depan/belakang secara kompak.",
+        situation: "Lawan terdorong ke sudut belakang kanan. Pemain menempatkan dropshot pelan ke depan kiri sehingga lawan sulit menjangkaunya dengan pukulan tajam.",
+        mistake: "Mengembalikan kok tanggung/pendek di tengah lapangan saat posisi sendiri belum siap bertahan.",
+        alternative: "Jika lawan berhasil mengembalikan kok dengan baik, alihkan ke lob tinggi ke garis belakang untuk membeli waktu menata posisi."
+      }
+    };
+
+    // Data papan taktik interaktif (Bagian 10)
+    const TACTICAL_DIAGRAMS = {
+      football: {
+        attack: {
+          title: "Sepak Bola — Menyerang Melebar & Membuka Ruang",
+          subtitle: "Skenario Menyerang",
+          desc: "Tim menempatkan pemain di lebar lapangan untuk menarik bek lawan keluar, menciptakan ruang di tengah dan sisi sayap.",
+          alternative: "Jika sayap tertutup, umpan balik ke gelandang tengah untuk mengarahkan serangan ke sisi berlawanan.",
+          fieldType: "pitch",
+          zones: [
+            { x: 380, y: 65, w: 150, h: 75, label: "Ruang Sayap", info: "Ruang kosong di sisi kanan atas; target lari tanpa bola untuk menerima umpan terobosan." },
+            { x: 360, y: 165, w: 120, h: 60, label: "Celah Lini", info: "Celah antarpemain lawan yang bisa dimanfaatkan gelandang serang." }
+          ],
+          players: [
+            { id: "p1", x: 160, y: 190, role: "A1", team: "us", info: "A1 (Pembawa Bola): Membaca tekanan lawan, siap mengirim umpan terukur ke ruang kosong atau teman bebas." },
+            { id: "p2", x: 250, y: 95, role: "A2", team: "us", info: "A2 (Sayap/Penyerang): Bergerak membuka ruang ke arah zona kosong untuk menerima umpan." },
+            { id: "p3", x: 240, y: 295, role: "A3", team: "us", info: "A3 (Penunjang): Menjaga keseimbangan dan siap menjadi opsi operan aman bila jalur depan tertutup." },
+            { id: "d1", x: 310, y: 175, role: "L1", team: "opp", info: "L1 (Lawan): Cenderung fokus menjaga jalur tengah sehingga sisi sayap terbuka." },
+            { id: "d2", x: 430, y: 245, role: "L2", team: "opp", info: "L2 (Lawan): Berada agak jauh dari ruang kosong di sisi atas." }
+          ],
+          arrows: [
+            { x1: 175, y1: 180, x2: 375, y2: 105, type: "pass" },
+            { x1: 262, y1: 92, x2: 410, y2: 95, type: "move" }
+          ]
+        },
+        space: {
+          title: "Sepak Bola — Operan & Bergerak Tanpa Bola (Give & Go)",
+          subtitle: "Mencari & Memanfaatkan Ruang Kosong",
+          desc: "Pemain mengoper bola ke teman lalu langsung berlari ke ruang kosong di belakang bek yang terkecoh.",
+          alternative: "Jika bek mundur mengikuti lari, tahan bola sebentar dan manfaatkan ruang di depan lini pertahanan.",
+          fieldType: "pitch",
+          zones: [
+            { x: 390, y: 130, w: 145, h: 120, label: "Ruang Kosong", info: "Area terbuka di belakang lawan setelah lawan tertarik ke arah operan awal." }
+          ],
+          players: [
+            { id: "p1", x: 210, y: 210, role: "A1", team: "us", info: "A1: Mengoper ke A2 lalu segera lari ke ruang kosong di depan/samping." },
+            { id: "p2", x: 310, y: 145, role: "A2", team: "us", info: "A2 (Pemantul): Menerima bola dan siap mengembalikan ke ruang kosong yang dibuka A1." },
+            { id: "d1", x: 335, y: 205, role: "L1", team: "opp", info: "L1 (Lawan): Terpancing melihat bola dan tertinggal saat A1 bergerak tanpa bola." }
+          ],
+          arrows: [
+            { x1: 224, y1: 202, x2: 298, y2: 154, type: "pass" },
+            { x1: 222, y1: 218, x2: 435, y2: 185, type: "move" }
+          ]
+        },
+        defense: {
+          title: "Sepak Bola — Bertahan Kompak & Menutup Ruang Tengah",
+          subtitle: "Strategi Bertahan & Menjaga Wilayah",
+          desc: "Pemain bertahan merapatkan jarak, menutup jalur operan langsung ke depan, dan mengarahkan lawan ke sisi luar.",
+          alternative: "Jika lawan memaksa umpan silang, lakukan blok terukur dan jaga area tiang dekat/tengah.",
+          fieldType: "pitch",
+          zones: [
+            { x: 90, y: 120, w: 130, h: 140, label: "Zona Aman", info: "Area pertahanan yang dijaga rapat agar lawan tidak mendapat ruang tembak bersih." }
+          ],
+          players: [
+            { id: "p1", x: 210, y: 140, role: "B1", team: "us", info: "B1: Menjaga garis tengah dan menutup jalur operan penetrasi." },
+            { id: "p2", x: 210, y: 240, role: "B2", team: "us", info: "B2: Melapis (cover) di belakang/samping B1 agar tidak mudah dilewati satu lawan satu." },
+            { id: "p3", x: 300, y: 190, role: "B3", team: "us", info: "B3: Menekan pembawa bola agar tidak leluasa mengatur arah serangan." },
+            { id: "d1", x: 380, y: 190, role: "L1", team: "opp", info: "L1 (Penyerang Lawan): Ruang gerak dibatasi oleh tekanan dan posisi bertahan rapat." }
+          ],
+          arrows: [
+            { x1: 312, y1: 190, x2: 365, y2: 190, type: "move" },
+            { x1: 225, y1: 240, x2: 265, y2: 215, type: "move" }
+          ]
+        }
+      },
+      basketball: {
+        attack: {
+          title: "Bola Basket — Cut ke Ruang Kosong & Umpan Terbuka",
+          subtitle: "Skenario Menyerang",
+          desc: "Pemain tanpa bola melakukan cut ke arah area kosong dekat ring sementara pembawa bola membaca celah umpan.",
+          alternative: "Jika area dekat ring dijaga ketat, berikan operan keluar ke pemain di perimeter yang kosong.",
+          fieldType: "court",
+          zones: [
+            { x: 380, y: 140, w: 130, h: 100, label: "Ruang Cut", info: "Area terbuka menuju ring ketika penjaga lawan lengah." }
+          ],
+          players: [
+            { id: "p1", x: 220, y: 190, role: "A1", team: "us", info: "A1: Menguasai bola, menjaga keseimbangan, dan siap mengoper saat rekan membuka ruang." },
+            { id: "p2", x: 310, y: 95, role: "A2", team: "us", info: "A2: Melakukan cut cepat ke ruang kosong menuju area ring." },
+            { id: "d1", x: 330, y: 115, role: "L1", team: "opp", info: "L1: Terlambat membaca pergerakan cut A2." }
+          ],
+          arrows: [
+            { x1: 320, y1: 105, x2: 435, y2: 175, type: "move" },
+            { x1: 235, y1: 185, x2: 420, y2: 180, type: "pass" }
+          ]
+        },
+        space: {
+          title: "Bola Basket — Spacing (Membagi Ruang Lapangan)",
+          subtitle: "Mencari & Memanfaatkan Ruang Kosong",
+          desc: "Pemain menyebar ke beberapa titik ruang sehingga lawan tidak bisa menjaga dua orang sekaligus dengan mudah.",
+          alternative: "Lakukan perpindahan posisi (rotation) bergantian saat satu pemain masuk ke area dalam.",
+          fieldType: "court",
+          zones: [
+            { x: 350, y: 55, w: 125, h: 65, label: "Sudut Kosong", info: "Ruang tembak/terima yang terbuka ketika pertahanan berkumpul di tengah." }
+          ],
+          players: [
+            { id: "p1", x: 230, y: 190, role: "A1", team: "us", info: "A1: Membawa bola dan menarik perhatian penjaga." },
+            { id: "p2", x: 385, y: 88, role: "A2", team: "us", info: "A2: Menempati ruang kosong di sudut lapangan dengan posisi siap terima." },
+            { id: "p3", x: 375, y: 295, role: "A3", team: "us", info: "A3: Menjaga keseimbangan ruang di sisi berlawanan." }
+          ],
+          arrows: [
+            { x1: 245, y1: 180, x2: 370, y2: 98, type: "pass" }
+          ]
+        },
+        defense: {
+          title: "Bola Basket — Menjaga Jalur Ring & Komunikasi Switch",
+          subtitle: "Strategi Bertahan & Menjaga Wilayah",
+          desc: "Pemain bertahan menjaga posisi antara bola dan ring serta saling memberi tahu bila ada pergerakan silang.",
+          alternative: "Segera lakukan kotak/rebound bersama begitu lawan melepaskan tembakan.",
+          fieldType: "court",
+          zones: [
+            { x: 430, y: 135, w: 115, h: 110, label: "Zona Ring", info: "Area prioritas perlindungan agar lawan tidak mudah mencetak angka jarak dekat." }
+          ],
+          players: [
+            { id: "p1", x: 360, y: 160, role: "B1", team: "us", info: "B1: Berada di antara lawan dan ring, tangan aktif menghalangi jalur umpan/tembak." },
+            { id: "p2", x: 360, y: 235, role: "B2", team: "us", info: "B2: Menjaga sisi lainnya dan siap membantu menutup ruang penetrasi." },
+            { id: "d1", x: 290, y: 185, role: "L1", team: "opp", info: "L1: Mencari celah penetrasi ke area ring." }
+          ],
+          arrows: [
+            { x1: 350, y1: 165, x2: 315, y2: 180, type: "move" }
+          ]
+        }
+      },
+      volleyball: {
+        attack: {
+          title: "Bola Voli — Mengarahkan Serangan ke Ruang Kosong",
+          subtitle: "Skenario Menyerang",
+          desc: "Penyerang membaca posisi blok dan pertahanan lawan lalu mengarahkan bola ke area yang tidak terjaga.",
+          alternative: "Jika pertahanan belakang mundur jauh, gunakan penempatan bola pelan/tip di area depan kosong.",
+          fieldType: "court",
+          zones: [
+            { x: 370, y: 245, w: 140, h: 85, label: "Ruang Kosong", info: "Area belakang/samping lawan yang terbuka akibat posisi bertahan yang kurang seimbang." }
+          ],
+          players: [
+            { id: "p1", x: 255, y: 145, role: "S/H", team: "us", info: "Pemain Serang: Membaca posisi lawan dan mengarahkan pukulan ke ruang terbuka." },
+            { id: "p2", x: 215, y: 220, role: "T", team: "us", info: "Pengumpan/Teman: Menyiapkan arah serangan dan mendukung cover." },
+            { id: "d1", x: 345, y: 145, role: "L1", team: "opp", info: "L1 (Lawan): Fokus di area depan/tengah." }
+          ],
+          arrows: [
+            { x1: 268, y1: 152, x2: 425, y2: 280, type: "pass" }
+          ]
+        },
+        space: {
+          title: "Bola Voli — Cover Serangan & Mengisi Ruang",
+          subtitle: "Mencari & Memanfaatkan Ruang Kosong",
+          desc: "Saat rekan melakukan serangan, anggota tim lain segera mengisi ruang di sekitar penyerang untuk mengamankan bola pantulan.",
+          alternative: "Segera berpindah ke posisi bertahan yang rapi begitu bola melewati net.",
+          fieldType: "court",
+          zones: [
+            { x: 180, y: 140, w: 105, h: 105, label: "Area Cover", info: "Ruang pendukung di sekitar penyerang bila bola terblok ke arah sendiri." }
+          ],
+          players: [
+            { id: "p1", x: 265, y: 185, role: "A1", team: "us", info: "A1: Melakukan serangan ke arah lawan." },
+            { id: "p2", x: 210, y: 175, role: "A2", team: "us", info: "A2: Bergerak mendekat mengisi ruang cover bila ada bola pantul." }
+          ],
+          arrows: [
+            { x1: 175, y1: 175, x2: 205, y2: 175, type: "move" }
+          ]
+        },
+        defense: {
+          title: "Bola Voli — Pembagian Wilayah Bertahan",
+          subtitle: "Strategi Bertahan & Menjaga Wilayah",
+          desc: "Setiap pemain memiliki tanggung jawab zona yang jelas dan saling memanggil agar tidak ada ruang kosong di tengah.",
+          alternative: "Komunikasikan dengan lantang ('Saya!', 'Kosong belakang!') saat bola datang.",
+          fieldType: "court",
+          zones: [
+            { x: 95, y: 95, w: 175, h: 195, label: "Wilayah Bertahan", info: "Area lapangan sendiri yang dibagi merata antar-pemain bertahan." }
+          ],
+          players: [
+            { id: "p1", x: 250, y: 130, role: "B1", team: "us", info: "B1: Menjaga area depan/blok dan membaca arah pukulan." },
+            { id: "p2", x: 135, y: 135, role: "B2", team: "us", info: "B2: Menjaga sektor belakang kiri dengan lutut siap." },
+            { id: "p3", x: 135, y: 255, role: "B3", team: "us", info: "B3: Menjaga sektor belakang kanan dan menutup ruang diagonal." }
+          ],
+          arrows: [
+            { x1: 145, y1: 145, x2: 185, y2: 175, type: "move" }
+          ]
+        }
+      },
+      badminton: {
+        attack: {
+          title: "Bulu Tangkis — Mengarahkan Kok ke Ruang Kosong",
+          subtitle: "Skenario Menyerang",
+          desc: "Menempatkan kok ke area kosong yang jauh dari jangkauan lawan untuk memaksa pengembalian yang menguntungkan kita.",
+          alternative: "Variasikan arah depan dan belakang agar lawan tidak mudah menebak.",
+          fieldType: "court",
+          zones: [
+            { x: 355, y: 85, w: 155, h: 75, label: "Target Kosong", info: "Area kosong di sisi lawan yang memaksa lawan bergerak cepat." }
+          ],
+          players: [
+            { id: "p1", x: 185, y: 235, role: "KITA", team: "us", info: "Pemain Kita: Membaca posisi lawan lalu mengarahkan pukulan ke ruang kosong." },
+            { id: "d1", x: 430, y: 265, role: "LAWAN", team: "opp", info: "Lawan: Berada di sisi bawah sehingga ruang atas lebih terbuka." }
+          ],
+          arrows: [
+            { x1: 198, y1: 225, x2: 415, y2: 122, type: "pass" }
+          ]
+        },
+        space: {
+          title: "Bulu Tangkis — Kembali ke Posisi Tengah & Baca Ruang",
+          subtitle: "Mencari & Memanfaatkan Ruang Kosong",
+          desc: "Setelah memukul, segera kembali ke posisi tengah/seimbang agar mudah menjangkau ruang mana pun yang diarahkan lawan.",
+          alternative: "Perhatikan keseimbangan kaki dan raket siap di depan dada.",
+          fieldType: "court",
+          zones: [
+            { x: 155, y: 150, w: 105, h: 85, label: "Posisi Siap", info: "Titik seimbang untuk menjangkau depan, belakang, kiri, maupun kanan." }
+          ],
+          players: [
+            { id: "p1", x: 115, y: 115, role: "KITA", team: "us", info: "Pemain Kita: Bergerak kembali ke area tengah setelah memukul dari sudut." },
+            { id: "d1", x: 410, y: 190, role: "LAWAN", team: "opp", info: "Lawan: Bersiap mengembalikan kok." }
+          ],
+          arrows: [
+            { x1: 125, y1: 125, x2: 195, y2: 180, type: "move" }
+          ]
+        },
+        defense: {
+          title: "Bulu Tangkis — Bertahan & Mengembalikan Ruang Kendali",
+          subtitle: "Strategi Bertahan & Menjaga Wilayah",
+          desc: "Saat tertekan di depan net atau sudut, angkat kok tinggi/jauh ke garis belakang agar punya waktu menata posisi bertahan.",
+          alternative: "Hindari pengembalian tanggung di depan net saat posisi tubuh belum seimbang.",
+          fieldType: "court",
+          zones: [
+            { x: 395, y: 75, w: 125, h: 230, label: "Garis Belakang", info: "Area pengembalian jauh/tinggi untuk mengulur waktu dan merapikan pertahanan." }
+          ],
+          players: [
+            { id: "p1", x: 245, y: 125, role: "KITA", team: "us", info: "Pemain Kita: Mengangkat kok jauh ke belakang lawan lalu mundur menata posisi." },
+            { id: "d1", x: 350, y: 155, role: "LAWAN", team: "opp", info: "Lawan: Terdorong mundur mengejar kok tinggi ke belakang." }
+          ],
+          arrows: [
+            { x1: 258, y1: 125, x2: 455, y2: 115, type: "pass" },
+            { x1: 240, y1: 135, x2: 175, y2: 185, type: "move" }
+          ]
+        }
+      }
+    };
+
+    // 4 Skenario studi kasus PBL (Bagian 11)
+    const CASE_STUDIES_DATA = [
+      {
+        id: "case-1",
+        sport: "Sepak Bola / Futsal",
+        situation: "Kamu membawa bola di sayap kiri. Satu bek lawan menutup jalur lurus ke depan, sementara dua bek lain berkumpul di tengah kotak penalti. Temanmu berlari membuka ruang di sisi kanan yang kosong.",
+        options: [
+          {
+            label: "A. Memaksakan menggiring bola masuk ke tengah kerumunan 2 bek lawan.",
+            correct: false,
+            feedback: "Kurang tepat. Masuk ke area padat berisiko kehilangan bola dan memicu serangan balik lawan."
+          },
+          {
+            label: "B. Mengoper terukur ke ruang terbuka/teman di sisi yang lebih bebas sambil mengatur posisi lanjutan.",
+            correct: true,
+            feedback: "Keputusan taktis sangat tepat! Memanfaatkan ruang kosong membuat lawan harus bergeser dan membuka peluang serangan baru."
+          },
+          {
+            label: "C. Berhenti diam membelakangi lawan sambil menunggu tanpa komunikasi.",
+            correct: false,
+            feedback: "Kurang tepat. Berhenti membuat tekanan lawan semakin dekat dan opsi tim mengecil."
+          }
+        ],
+        alternative: "Jika umpan jauh ke sisi kanan terlalu berisiko, operkan bola pendek ke gelandang pendukung untuk mengubah arah permainan secara bertahap.",
+        beginnerRisk: "Pemula sering terpancing adu menggiring di area sempit dan lupa melihat sisi lapangan yang kosong."
+      },
+      {
+        id: "case-2",
+        sport: "Bola Basket",
+        situation: "Timmu baru saja gagal memasukkan bola dan lawan langsung merebut rebound untuk memulai serangan balik cepat.",
+        options: [
+          {
+            label: "A. Semua pemain tetap diam di area serangan sambil protes atau menunggu.",
+            correct: false,
+            feedback: "Sangat berisiko. Lawan akan mendapat keunggulan jumlah pemain (fast break) di area pertahananmu."
+          },
+          {
+            label: "B. Melakukan transisi bertahan cepat: menutup jalur tengah ke arah ring dan berkomunikasi menjaga lawan.",
+            correct: true,
+            feedback: "Tepat! Transisi cepat dari menyerang ke bertahan melindungi area paling berbahaya (dekat ring) dan memperlambat serangan balik lawan."
+          },
+          {
+            label: "C. Satu orang saja mengejar pembawa bola tanpa mengatur posisi belakang.",
+            correct: false,
+            feedback: "Kurang tepat. Jika pembawa bola mengoper ke samping, ruang dekat ring akan terbuka lebar."
+          }
+        ],
+        alternative: "Terapkan komunikasi 'Turun/Jaga!' dan perlambat tempo lawan dengan menghalangi jalur umpan tercepat ke depan.",
+        beginnerRisk: "Pemula sering terlambat menyadari momen pergantian dari menyerang ke bertahan."
+      },
+      {
+        id: "case-3",
+        sport: "Bola Voli",
+        situation: "Umpan datang agak dekat ke net dan dua pemain lawan sudah siap melakukan blok tinggi di depan, sedangkan area belakang lawan cukup terbuka.",
+        options: [
+          {
+            label: "A. Memukul bola sekuat-kuatnya lurus ke arah tangan bloker lawan.",
+            correct: false,
+            feedback: "Kurang tepat. Pukulan keras tepat ke arah blok berpotensi terbendung langsung dan menghasilkan poin bagi lawan."
+          },
+          {
+            label: "B. Membaca posisi blok lalu mengarahkan bola ke ruang kosong atau menyilang di luar jangkauan blok.",
+            correct: true,
+            feedback: "Tepat! Keterampilan taktis membaca pertahanan lawan membuat serangan lebih efektif daripada sekadar adu kekuatan pukulan."
+          },
+          {
+            label: "C. Membiarkan bola jatuh begitu saja tanpa berusaha mengembalikannya.",
+            correct: false,
+            feedback: "Kurang tepat. Selama bola belum mati, selalu upayakan pengembalian yang aman dan terarah."
+          }
+        ],
+        alternative: "Lakukan penempatan bola (tip/drop) terarah ke ruang kosong atau gunakan operan pengaman ke rekan untuk menyusun serangan berikutnya.",
+        beginnerRisk: "Pemula cenderung mengutamakan kerasnya pukulan tanpa melihat ke mana pertahanan lawan mengarah."
+      },
+      {
+        id: "case-4",
+        sport: "Bulu Tangkis",
+        situation: "Kamu berada di posisi tertekan dekat net sementara lawan sudah siap menyerang tajam dari belakang lapangan.",
+        options: [
+          {
+            label: "A. Mengembalikan kok pelan dan tanggung di tengah lapangan.",
+            correct: false,
+            feedback: "Berbahaya. Bola tanggung di area depan/tengah akan memudahkan lawan melakukan serangan mematikan."
+          },
+          {
+            label: "B. Mengangkat kok tinggi dan jauh ke garis belakang lawan agar punya waktu kembali ke posisi siap.",
+            correct: true,
+            feedback: "Keputusan taktis cerdas! Mengarahkan kok jauh ke belakang memberi waktu untuk menata ulang posisi dan keseimbangan tubuh."
+          },
+          {
+            label: "C. Membalikkan badan penuh sambil berlari mundur tanpa melihat arah kok.",
+            correct: false,
+            feedback: "Kurang tepat dan berisiko kehilangan keseimbangan serta pandangan terhadap kok."
+          }
+        ],
+        alternative: "Jika lawan terlalu maju ke depan, arahkan kok menyilang jauh ke sudut belakang yang paling sulit dijangkau.",
+        beginnerRisk: "Pemula sering terburu-buru menyerang saat posisi sendiri belum siap sehingga balik tertekan."
+      }
+    ];
+
+    // 7 Aktivitas praktik lapangan (Bagian 12) dengan diferensiasi pemula/menengah/mahir
+    const PRACTICE_STEPS = [
+      {
+        title: "1. Pemanasan Taktis & Permainan Kecil Modifikasi",
+        desc: "Permainan beregu sederhana (misal 4v4 atau 5v5 dengan gawang/target kecil atau area bebas) dengan aturan modifikasi untuk memancing pemahaman ruang dan operan.",
+        indicator: "Seluruh siswa aktif bergerak dan memahami aturan modifikasi tanpa mendominasi secara berlebihan.",
+        adapt: {
+          pemula: "Lapangan diperluas sedikit, bola/alat mudah dikontrol, dan aturan sentuhan lebih longgar.",
+          menengah: "Gunakan batas waktu singkat saat menguasai bola dan wajib minimal 2 operan sebelum mencetak angka.",
+          mahir: "Terapkan batas sentuhan (misal maksimal 2–3 sentuhan) serta aturan transisi cepat setelah kehilangan bola."
+        }
+      },
+      {
+        title: "2. Latihan Mencari & Memanfaatkan Ruang Kosong",
+        desc: "Siswa berlatih bergerak tanpa bola menuju ruang kosong yang ditandai cone atau area terbuka saat rekan menguasai bola.",
+        indicator: "Pemain tanpa bola berpindah ke ruang kosong dan tidak berkumpul di satu titik yang sama.",
+        adapt: {
+          pemula: "Tandai zona ruang kosong dengan cone berwarna agar mudah dikenali visualnya.",
+          menengah: "Tambahkan 1–2 pemain bayangan/penjaga pasif agar siswa membaca arah hadap lawan.",
+          mahir: "Tambahkan penjaga aktif yang memaksa siswa melakukan gerakan tipu/perubahan arah sebelum masuk ke ruang."
+        }
+      },
+      {
+        title: "3. Latihan Kerja Sama dalam Menyerang",
+        desc: "Rangkaian operan, pergerakan mendukung (support), dan penyelesaian serangan terarah menuju target/gawang/area sasaran.",
+        indicator: "Terlihat aliran operan terukur, posisi pendukung yang tepat, dan komunikasi singkat antar-pemain.",
+        adapt: {
+          pemula: "Fokus pada operan akurat jarak pendek-menengah dan gerak maju setelah mengoper.",
+          menengah: "Latih kombinasi operan-gerak (pass and move) serta pergantian sisi serangan.",
+          mahir: "Latih variasi serangan cepat (transisi menyerang) di bawah tekanan penjagaan lawan."
+        }
+      },
+      {
+        title: "4. Latihan Mempertahankan Area Permainan",
+        desc: "Kelompok bertahan mengatur posisi menjaga ruang/wilayah dan lawan agar jalur masuk ke area pertahanan tertutup rapat.",
+        indicator: "Jarak antar-pemain bertahan terjaga seimbang, ruang tengah/sasaran terlindungi, dan tidak saling menabrak.",
+        adapt: {
+          pemula: "Fokus pada posisi berdiri siap dan menutup jalur lurus menuju area pertahanan sendiri.",
+          menengah: "Latih pergeseran kompak mengikuti arah bola (geser kiri/kanan/maju/mundur bersama).",
+          mahir: "Latih tekanan terkoordinasi (pressing) pada momen tertentu dan pengamanan ruang kosong di belakang."
+        }
+      },
+      {
+        title: "5. Latihan Menentukan Keputusan Saat Menyerang & Bertahan",
+        desc: "Guru memberi situasi berubah-ubah (misal jumlah pemain tidak seimbang 3v2 atau tekanan datang tiba-tiba) dan siswa memilih keputusan terbaik.",
+        indicator: "Keputusan mengoper, menembak, mengontrol, atau bertahan sesuai dengan bacaan situasi dan tekanan lawan.",
+        adapt: {
+          pemula: "Gunakan 2 pilihan keputusan jelas (misal: oper ke teman bebas atau bawa ke ruang terbuka).",
+          menengah: "Gunakan 3–4 situasi nyata dengan batas waktu keputusan yang wajar.",
+          mahir: "Sajikan situasi transisi ganda (cepat beralih dari menyerang ke bertahan dan sebaliknya)."
+        }
+      },
+      {
+        title: "6. Simulasi Pertandingan Antarkelompok",
+        desc: "Pertandingan antarkelompok berdurasi singkat dengan aturan modifikasi fokus taktik, jeda diskusi singkat, dan rotasi peran.",
+        indicator: "Strategi menyerang dan bertahan diterapkan dalam konteks permainan utuh dengan sportif.",
+        adapt: {
+          pemula: "Durasi 5–6 menit per laga, aturan sederhana, dan seluruh anggota tim mendapat waktu bermain seimbang.",
+          menengah: "Durasi 6–8 menit dengan 1 kali jeda evaluasi taktik di tengah pertandingan.",
+          mahir: "Intensitas lebih tinggi dengan target taktis spesifik tim (misal efektivitas ruang dan transisi)."
+        }
+      },
+      {
+        title: "7. Diskusi & Evaluasi Strategi Setelah Permainan",
+        desc: "Kelompok berdiskusi menilai strategi yang berjalan baik, kesalahan taktis pemula, dan rencana perbaikan pada kesempatan berikutnya.",
+        indicator: "Siswa mampu menyebutkan minimal 1 kekuatan taktik, 1 kesalahan yang perlu diperbaiki, dan 1 alternatif strategi.",
+        adapt: {
+          pemula: "Gunakan pertanyaan panduan sederhana di LKPD untuk membantu menyusun pendapat.",
+          menengah: "Bandingkan rencana taktik sebelum main dengan kenyataan di lapangan.",
+          mahir: "Analisis pola lawan dan susun penyesuaian taktik spesifik untuk laga berikutnya."
+        }
+      }
+    ];
+
+    // 10 Soal Pilihan Ganda (Bagian 15)
+    const PG_QUESTIONS = [
+      {
+        q: "1. Apa inti dari keterampilan taktis dalam permainan olahraga?",
+        options: [
+          "A. Melakukan gerakan fisik sekuat tenaga tanpa melihat posisi teman",
+          "B. Membaca situasi dan ruang serta memilih keputusan tepat untuk menyerang atau bertahan",
+          "C. Menghafal seluruh peraturan resmi pertandingan tanpa praktik",
+          "D. Mengandalkan satu pemain tercepat saja sepanjang permainan"
+        ],
+        answer: 1,
+        explanation: "Keterampilan taktis berfokus pada membaca situasi/ruang dan menentukan keputusan yang efektif dalam menyerang maupun bertahan."
+      },
+      {
+        q: "2. Perbedaan utama antara keterampilan teknik dan keterampilan taktis adalah...",
+        options: [
+          "A. Teknik hanya ada di olahraga beregu, taktik hanya di olahraga perorangan",
+          "B. Teknik fokus pada cara melakukan gerak, sedangkan taktik fokus pada kapan, ke mana, dan mengapa gerak dipilih",
+          "C. Taktik tidak membutuhkan penguasaan gerak dasar sama sekali",
+          "D. Teknik selalu lebih penting daripada kerja sama tim"
+        ],
+        answer: 1,
+        explanation: "Teknik menjawab 'bagaimana cara melakukan gerak', sedangkan taktik menjawab 'kapan, ke mana, dan mengapa memilih gerak tersebut'."
+      },
+      {
+        q: "3. Mengapa pemain tanpa bola perlu bergerak mencari ruang kosong saat tim menyerang?",
+        options: [
+          "A. Agar bisa beristirahat jauh dari permainan",
+          "B. Untuk membuka jalur operan, menarik perhatian penjaga lawan, dan menciptakan peluang baru",
+          "C. Supaya tidak perlu membantu bertahan saat bola hilang",
+          "D. Agar semua pemain berkumpul di dekat bola"
+        ],
+        answer: 1,
+        explanation: "Pergerakan tanpa bola ke ruang kosong membuka opsi operan dan memecah konsentrasi penjagaan lawan."
+      },
+      {
+        q: "4. Kesalahan taktis yang sering dilakukan pemula saat menyerang secara beregu adalah...",
+        options: [
+          "A. Memberi umpan ke rekan yang berdiri bebas di ruang terbuka",
+          "B. Menumpuk di sekitar pembawa bola sehingga ruang gerak menjadi sempit",
+          "C. Berkomunikasi singkat saat melihat celah serangan",
+          "D. Mengubah arah serangan saat sisi depan dijaga ketat"
+        ],
+        answer: 1,
+        explanation: "Menumpuk di satu titik membuat ruang sempit dan memudahkan lawan menjaga banyak pemain sekaligus."
+      },
+      {
+        q: "5. Dalam prinsip bertahan, tujuan utama menjaga lawan dan mempertahankan wilayah adalah...",
+        options: [
+          "A. Membiarkan lawan leluasa menembak dari jarak dekat",
+          "B. Membatasi ruang gerak lawan, melindungi area sasaran/gawang/ring, dan merebut kembali penguasaan",
+          "C. Mengejar bola bersama-sama tanpa mempedulikan ruang kosong di belakang",
+          "D. Menghindari komunikasi agar lawan tidak mendengar"
+        ],
+        answer: 1,
+        explanation: "Bertahan yang efektif menutup ruang berbahaya, membatasi opsi lawan, dan menjaga wilayah tetap seimbang."
+      },
+      {
+        q: "6. Dalam bola voli, jika blok lawan sangat rapat di depan net, keputusan taktis yang tepat bagi penyerang adalah...",
+        options: [
+          "A. Selalu memukul keras lurus ke arah blok lawan",
+          "B. Mengarahkan bola ke ruang/area kosong atau menyilang di luar jangkauan blok",
+          "C. Berhenti bermain sebelum bola melewati net",
+          "D. Menjauhi lapangan saat bola datang"
+        ],
+        answer: 1,
+        explanation: "Membaca posisi blok dan mengarahkan bola ke ruang kosong merupakan keputusan taktis yang cerdas."
+      },
+      {
+        q: "7. Dalam bulu tangkis, ketika posisi kita tertekan di depan dan lawan siap menyerang dari belakang, pilihan taktik yang membantu menata posisi adalah...",
+        options: [
+          "A. Mengembalikan kok tanggung di tengah lapangan",
+          "B. Mengangkat kok tinggi dan jauh ke garis belakang agar ada waktu kembali ke posisi siap",
+          "C. Menutup mata saat memukul kok",
+          "D. Meletakkan raket di lantai"
+        ],
+        answer: 1,
+        explanation: "Pukulan tinggi/jauh ke belakang memberi waktu bagi pemain untuk kembali ke posisi seimbang dan bertahan."
+      },
+      {
+        q: "8. Peran komunikasi dan kerja sama tim dalam keterampilan taktis adalah...",
+        options: [
+          "A. Menyamakan persepsi, membagi peran, dan mencegah salah paham atau tabrakan posisi",
+          "B. Membuat satu pemain mengatur segalanya tanpa mendengarkan rekan",
+          "C. Hanya diperlukan saat skor sudah unggul jauh",
+          "D. Menggantikan kebutuhan berlatih gerak"
+        ],
+        answer: 0,
+        explanation: "Komunikasi singkat, jelas, dan sportif menyatukan pergerakan tim dalam menyerang maupun bertahan."
+      },
+      {
+        q: "9. Apa yang sebaiknya dilakukan tim jika strategi menyerang yang digunakan selalu terbaca dan gagal menembus pertahanan lawan?",
+        options: [
+          "A. Tetap memaksakan pola yang sama tanpa perubahan",
+          "B. Melakukan evaluasi singkat dan menyiapkan alternatif strategi (misal mengubah arah/tempo serangan)",
+          "C. Menghentikan pertandingan secara sepihak",
+          "D. Menyalahkan rekan setim secara berlebihan"
+        ],
+        answer: 1,
+        explanation: "Evaluasi strategi memungkinkan tim beradaptasi dengan mengubah pola atau alternatif taktik yang lebih sesuai."
+      },
+      {
+        q: "10. Sikap yang harus dijaga selama simulasi pertandingan keterampilan taktis di sekolah adalah...",
+        options: [
+          "A. Menang dengan cara melanggar aturan atau membahayakan lawan",
+          "B. Mengutamakan keselamatan, sportivitas, kerja sama, dan mau menerima evaluasi",
+          "C. Hanya bermain jika menjadi kapten atau pencetak angka utama",
+          "D. Mengabaikan pemanasan dan batas lapangan"
+        ],
+        answer: 1,
+        explanation: "Pembelajaran PJOK menekankan keterampilan taktis sekaligus keselamatan, sportivitas, dan partisipasi aktif seluruh siswa."
+      }
+    ];
+
+    // 5 Soal Uraian beserta kunci / rubrik acuan (Bagian 15)
+    const ESSAY_QUESTIONS = [
+      {
+        q: "1. Jelaskan pengertian keterampilan taktis dengan bahasamu sendiri dan beri satu contoh nyata dalam olahraga!",
+        rubric: "Kunci/Rubrik Acuan: Menjelaskan keterampilan taktis sebagai kemampuan membaca situasi & ruang serta memilih keputusan tepat saat bermain (menyerang/bertahan), disertai contoh konkret (misal mengoper ke ruang kosong saat lawan menumpuk di sepak bola/basket/voli/bulu tangkis)."
+      },
+      {
+        q: "2. Mengapa memahami perbedaan teknik dan taktik penting bagi pemain SMA? Sertakan contohnya.",
+        rubric: "Kunci/Rubrik Acuan: Menjelaskan bahwa teknik adalah cara melakukan gerak, sedangkan taktik adalah pemilihan gerak sesuai situasi. Pemain perlu keduanya agar gerak yang benar juga jatuh pada keputusan dan ruang yang tepat."
+      },
+      {
+        q: "3. Sebutkan minimal dua prinsip strategi menyerang dan dua prinsip strategi bertahan, lalu jelaskan tujuannya!",
+        rubric: "Kunci/Rubrik Acuan: Menyerang: mencari/memanfaatkan ruang, bergerak tanpa bola, operan tepat (tujuan: membuka peluang mencetak angka). Bertahan: menjaga lawan/wilayah, menutup ruang, transisi cepat (tujuan: menghambat serangan dan mencegah lawan mencetak angka)."
+      },
+      {
+        q: "4. Apa risiko jika tim tidak melakukan komunikasi dan evaluasi strategi saat menghadapi lawan yang mengubah pola permainan?",
+        rubric: "Kunci/Rubrik Acuan: Risiko meliputi salah paham posisi/penjagaan, ruang kosong terbuka, keputusan terlambat, dan pola serangan/bertahan terus terbaca lawan sehingga sulit beradaptasi."
+      },
+      {
+        q: "5. Ceritakan satu keputusan taktis yang kamu ambil atau amati saat praktik/simulasi permainan, mengapa keputusan itu dipilih, dan bagaimana hasilnya.",
+        rubric: "Kunci/Rubrik Acuan: Menyebutkan situasi permainan secara jelas, alasan pemilihan keputusan berdasarkan ruang/lawan/teman, serta hasil atau pelajaran evaluasi yang diperoleh."
+      }
+    ];
+
+    // State aplikasi
+    let currentSection = 1;
+    let activeSportSec9 = "football";
+    let activePrincipleFilter = "all";
+    let currentPracticeLevel = "pemula";
+    let selectedDiagramElementInfo = "Klik lingkaran pemain atau area ruang kosong pada papan taktik untuk melihat peran taktisnya.";
+    let scoreA = 0;
+    let scoreB = 0;
+    const caseSolvedMap = {};
+
+    // Fungsi menampilkan notifikasi toast (pengganti alert)
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById("toast-box");
+      const msgEl = document.getElementById("toast-message");
+      const iconEl = document.getElementById("toast-icon");
+      msgEl.textContent = message;
+      iconEl.textContent = isSuccess ? "✓" : "!";
+      iconEl.className = isSuccess
+        ? "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-sm"
+        : "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400 text-slate-950 font-bold text-sm";
+
+      toast.classList.remove("hidden");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Membangun navigasi top tabs dan sidebar
+    function buildNavigation() {
+      const topTabs = document.getElementById("top-tabs");
+      const sidebarToc = document.getElementById("sidebar-toc");
+      topTabs.innerHTML = "";
+      sidebarToc.innerHTML = "";
+
+      SECTIONS_META.forEach((sec) => {
+        // Top tab
+        const tabBtn = document.createElement("button");
+        tabBtn.type = "button";
+        tabBtn.id = `top-tab-${sec.id}`;
+        tabBtn.onclick = () => jumpToSection(sec.id);
+        tabBtn.className = "shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer";
+        tabBtn.textContent = sec.short;
+        topTabs.appendChild(tabBtn);
+
+        // Sidebar item
+        const li = document.createElement("li");
+        const sideBtn = document.createElement("button");
+        sideBtn.type = "button";
+        sideBtn.id = `side-link-${sec.id}`;
+        sideBtn.onclick = () => {
+          jumpToSection(sec.id);
+          if (window.innerWidth < 1024) {
+            document.getElementById("sidebar-list-container").classList.add("hidden");
+          }
+        };
+        sideBtn.className = "w-full text-left rounded-xl px-3 py-2 text-xs sm:text-sm font-medium transition flex items-center gap-2.5 cursor-pointer";
+        sideBtn.innerHTML = `<span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">${sec.id}</span><span class="truncate">${sec.title}</span>`;
+        li.appendChild(sideBtn);
+        sidebarToc.appendChild(li);
+      });
+    }
+
+    // Berpindah ke bagian tertentu (1..17)
+    function jumpToSection(secId) {
+      if (secId < 1 || secId > SECTIONS_META.length) return;
+      currentSection = secId;
+      updateActiveNavigation();
+
+      const targetEl = document.getElementById(`section-${secId}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // Navigasi tombol Sebelumnya / Selanjutnya
+    function navigateSection(delta) {
+      const next = currentSection + delta;
+      if (next >= 1 && next <= SECTIONS_META.length) {
+        jumpToSection(next);
+      }
+    }
+
+    // Memperbarui status aktif pada tab, sidebar, header, dan tombol bawah
+    function updateActiveNavigation() {
+      document.getElementById("header-section-num").textContent = currentSection;
+      document.getElementById("bottom-section-indicator").textContent = `Bagian ${currentSection} dari ${SECTIONS_META.length}`;
+
+      const prevBtn = document.getElementById("btn-prev-section");
+      const nextBtn = document.getElementById("btn-next-section");
+      prevBtn.disabled = currentSection === 1;
+      nextBtn.disabled = currentSection === SECTIONS_META.length;
+      prevBtn.classList.toggle("opacity-40", currentSection === 1);
+      nextBtn.classList.toggle("opacity-40", currentSection === SECTIONS_META.length);
+
+      SECTIONS_META.forEach((sec) => {
+        const topTab = document.getElementById(`top-tab-${sec.id}`);
+        const sideLink = document.getElementById(`side-link-${sec.id}`);
+        const isActive = sec.id === currentSection;
+
+        if (topTab) {
+          topTab.className = isActive
+            ? "shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-amber-400 text-slate-950 shadow transition cursor-pointer"
+            : "shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer";
+        }
+
+        if (sideLink) {
+          sideLink.className = isActive
+            ? "w-full text-left rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-2.5 cursor-pointer"
+            : "w-full text-left rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition flex items-center gap-2.5 cursor-pointer";
+
+          const badge = sideLink.querySelector("span:first-child");
+          if (badge) {
+            badge.className = isActive
+              ? "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-emerald-800 font-extrabold text-xs"
+              : "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 font-bold text-xs";
+          }
+        }
+      });
+    }
+
+    // Toggle daftar isi pada perangkat mobile
+    function toggleMobileToc() {
+      const container = document.getElementById("sidebar-list-container");
+      container.classList.toggle("hidden");
+    }
+
+    // Sinkronisasi preview identitas guru
+    function syncIdentityPreview() {
+      const waktu = document.getElementById("input-alokasi-waktu").value;
+      const sarana = document.getElementById("input-sarana-sekolah").value;
+      document.getElementById("preview-waktu-text").textContent = waktu || "-";
+      document.getElementById("preview-sarana-text").textContent = sarana || "-";
+    }
+
+    function saveTeacherIdentity() {
+      try {
+        const payload = {
+          waktu: document.getElementById("input-alokasi-waktu").value,
+          sarana: document.getElementById("input-sarana-sekolah").value
+        };
+        localStorage.setItem("pjok_taktis_identitas_guru", JSON.stringify(payload));
+        syncIdentityPreview();
+        showToast("Penyesuaian alokasi waktu & sarana guru berhasil disimpan.");
+      } catch (err) {
+        showToast("Tidak dapat menyimpan ke penyimpanan lokal.", false);
+      }
+    }
+
+    function loadTeacherIdentity() {
+      try {
+        const raw = localStorage.getItem("pjok_taktis_identitas_guru");
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.waktu) document.getElementById("input-alokasi-waktu").value = data.waktu;
+          if (data.sarana) document.getElementById("input-sarana-sekolah").value = data.sarana;
+        }
+      } catch (err) {
+        // Abaikan jika gagal membaca storage
+      }
+      syncIdentityPreview();
+    }
+
+    // Bagian 3: Render 8 Tujuan Pembelajaran interaktif
+    function renderTujuanPembelajaran() {
+      const listEl = document.getElementById("tp-list");
+      listEl.innerHTML = "";
+
+      TUJUAN_PEMBELAJARAN.forEach((tp, idx) => {
+        const card = document.createElement("label");
+        card.className = "flex items-start gap-3 rounded-2xl border border-slate-200 hover:border-emerald-400 bg-slate-50/60 p-3.5 cursor-pointer transition";
+        card.innerHTML = `
+          <input type="checkbox" onchange="updateTpCounter()" class="tp-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+          <div class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <span class="font-bold text-emerald-800">TP ${idx + 1}:</span> ${tp}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function updateTpCounter() {
+      const checked = document.querySelectorAll(".tp-checkbox:checked").length;
+      document.getElementById("tp-checked-count").textContent = `${checked} / ${TUJUAN_PEMBELAJARAN.length} Target Tercapai`;
+    }
+
+    // Bagian 4: Render Pertanyaan Pemantik
+    function renderPertanyaanPemantik() {
+      const container = document.getElementById("trigger-questions-container");
+      container.innerHTML = "";
+
+      PERTANYAAN_PEMANTIK.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-2xl border border-amber-200 bg-amber-50/40 p-4 sm:p-5";
+        box.innerHTML = `
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Pertanyaan Pemantik ${idx + 1}</div>
+          <p class="mt-1.5 text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.q}</p>
+          <button type="button" onclick="toggleHint(${idx})" class="mt-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3.5 py-2 transition cursor-pointer no-print">
+            Lihat Ide Jawaban
+          </button>
+          <div id="hint-box-${idx}" class="hidden mt-3 rounded-xl bg-white border border-amber-200 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-emerald-800">Ide Jawaban:</strong> ${item.hint}
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function toggleHint(idx) {
+      const el = document.getElementById(`hint-box-${idx}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    // Bagian 5: Render Peta Konsep Interaktif
+    function renderConceptMap() {
+      const nodesEl = document.getElementById("concept-nodes");
+      nodesEl.innerHTML = "";
+
+      CONCEPT_MAP_DATA.forEach((node, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectConceptNode(idx);
+        btn.className = "text-left rounded-2xl border-2 border-slate-200 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/50 p-4 transition cursor-pointer";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${node.tag}</span>
+            <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+          </div>
+          <div class="mt-1 text-base font-extrabold text-slate-900">${node.label}</div>
+          <div class="mt-1 text-xs text-slate-500">Klik untuk melihat penjelasan →</div>
+        `;
+        nodesEl.appendChild(btn);
+      });
+    }
+
+    function selectConceptNode(idx) {
+      const node = CONCEPT_MAP_DATA[idx];
+      if (!node) return;
+      document.getElementById("concept-badge").textContent = node.tag;
+      document.getElementById("concept-detail-title").textContent = node.label;
+      document.getElementById("concept-detail-desc").textContent = node.desc;
+      document.getElementById("concept-detail-link").textContent = node.link;
+    }
+
+    // Bagian 7: Render cek cepat teknik vs taktik
+    function renderTechTacticQuiz() {
+      const container = document.getElementById("tech-tactic-quiz");
+      container.innerHTML = "";
+
+      TECH_TACTIC_ITEMS.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "rounded-xl bg-white border border-slate-200 p-3.5";
+        row.innerHTML = `
+          <p class="text-xs sm:text-sm font-semibold text-slate-800">${idx + 1}. ${item.text}</p>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="checkTechTactic(${idx}, 'Teknik')" class="rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold px-3 py-1.5 cursor-pointer">
+              Teknik
+            </button>
+            <button type="button" onclick="checkTechTactic(${idx}, 'Taktik')" class="rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold px-3 py-1.5 cursor-pointer">
+              Taktik
+            </button>
+          </div>
+          <div id="tt-feedback-${idx}" class="hidden mt-2 text-xs rounded-lg p-2.5"></div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function checkTechTactic(idx, chosen) {
+      const item = TECH_TACTIC_ITEMS[idx];
+      const fb = document.getElementById(`tt-feedback-${idx}`);
+      const isRight = chosen === item.answer;
+      fb.classList.remove("hidden");
+      fb.className = isRight
+        ? "mt-2 text-xs rounded-lg p-2.5 bg-emerald-50 text-emerald-950 border border-emerald-200"
+        : "mt-2 text-xs rounded-lg p-2.5 bg-amber-50 text-amber-950 border border-amber-200";
+      fb.innerHTML = `<strong>${isRight ? "Tepat!" : "Coba perhatikan lagi:"}</strong> Ini termasuk <strong>${item.answer}</strong>. ${item.reason}`;
+    }
+
+    // Bagian 8: Render Prinsip Strategi Menyerang & Bertahan
+    function filterPrinciples(cat) {
+      activePrincipleFilter = cat;
+      document.querySelectorAll(".prin-filter-btn").forEach((btn) => {
+        btn.className = "prin-filter-btn rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer";
+      });
+      const activeBtn = document.getElementById(`btn-prin-${cat}`);
+      if (activeBtn) {
+        activeBtn.className = "prin-filter-btn rounded-xl bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 cursor-pointer";
+      }
+      renderPrinciples();
+    }
+
+    function renderPrinciples() {
+      const container = document.getElementById("principles-container");
+      container.innerHTML = "";
+
+      const filtered = activePrincipleFilter === "all"
+        ? PRINCIPLES_DATA
+        : PRINCIPLES_DATA.filter((p) => p.cat === activePrincipleFilter);
+
+      filtered.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900">${p.title}</h3>
+            <span class="rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1">${p.badge}</span>
+          </div>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-white border border-slate-200 p-3">
+              <div class="font-bold text-emerald-800 mb-1">Tujuan Strategi</div>
+              <p class="text-slate-700 leading-relaxed">${p.goal}</p>
+            </div>
+            <div class="rounded-xl bg-white border border-rose-100 p-3">
+              <div class="font-bold text-rose-800 mb-1">Kesalahan Taktis Pemula</div>
+              <p class="text-slate-700 leading-relaxed">${p.mistake}</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3">
+              <div class="font-bold text-blue-800 mb-1">Alternatif Strategi</div>
+              <p class="text-slate-700 leading-relaxed">${p.alternative}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Bagian 9: Render Tab & Detail Cabang Olahraga
+    function renderSportsSection9() {
+      const tabsEl = document.getElementById("sport-tabs-sec9");
+      tabsEl.innerHTML = "";
+
+      Object.entries(SPORTS_STRATEGY_DATA).forEach(([key, val]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          activeSportSec9 = key;
+          renderSportsSection9();
+        };
+        const isActive = activeSportSec9 === key;
+        btn.className = isActive
+          ? "rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 shadow cursor-pointer"
+          : "rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 cursor-pointer";
+        btn.textContent = val.name;
+        tabsEl.appendChild(btn);
+      });
+
+      const d = SPORTS_STRATEGY_DATA[activeSportSec9];
+      document.getElementById("sport-detail-sec9").innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6 space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900">Strategi Keterampilan Taktis — ${d.name}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Strategi Menyerang</div>
+              <p class="mt-1.5 text-sm text-slate-800 leading-relaxed">${d.attack}</p>
+            </div>
+            <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800">Strategi Bertahan</div>
+              <p class="mt-1.5 text-sm text-slate-800 leading-relaxed">${d.defense}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Contoh Situasi Nyata di Lapangan</div>
+            <p class="mt-1.5 text-sm text-slate-800 leading-relaxed">${d.situation}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-800">Kesalahan Umum Pemula</div>
+              <p class="mt-1.5 text-sm text-rose-950 leading-relaxed">${d.mistake}</p>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Alternatif Strategi</div>
+              <p class="mt-1.5 text-sm text-amber-950 leading-relaxed">${d.alternative}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Bagian 10: Menggambar Papan Taktik SVG Interaktif
+    function updateTacticalDiagram() {
+      const sportKey = document.getElementById("diagram-sport-select").value;
+      const scenarioKey = document.getElementById("diagram-scenario-select").value;
+      const data = TACTICAL_DIAGRAMS[sportKey][scenarioKey];
+      const svg = document.getElementById("tactical-svg");
+
+      document.getElementById("diagram-subtitle").textContent = data.subtitle;
+      document.getElementById("diagram-title").textContent = data.title;
+      document.getElementById("diagram-desc").textContent = data.desc;
+      document.getElementById("diagram-alternative").textContent = data.alternative;
+
+      // Bangun isi SVG
+      let svgContent = `
+        <defs>
+          <marker id="arrow-pass" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#fde047" />
+          </marker>
+          <marker id="arrow-move" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc" />
+          </marker>
+        </defs>
+
+        <!-- Latar Lapangan -->
+        <rect x="0" y="0" width="600" height="380" fill="#047857" />
+        <rect x="28" y="24" width="544" height="332" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" rx="4" />
+      `;
+
+      if (data.fieldType === "pitch") {
+        // Garis tengah, lingkaran tengah, dan area kotak penalti
+        svgContent += `
+          <line x1="300" y1="24" x2="300" y2="356" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+          <circle cx="300" cy="190" r="52" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+          <rect x="28" y="95" width="95" height="190" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+          <rect x="477" y="95" width="95" height="190" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+        `;
+      } else {
+        // Garis lapangan indoor / net / garis tengah
+        svgContent += `
+          <line x1="300" y1="24" x2="300" y2="356" stroke="#ffffff" stroke-width="3" stroke-dasharray="6,4" />
+          <rect x="28" y="120" width="105" height="140" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+          <rect x="467" y="120" width="105" height="140" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+        `;
+      }
+
+      // Zona ruang kosong / target (bisa diklik)
+      data.zones.forEach((z, idx) => {
+        svgContent += `
+          <g class="cursor-pointer" onclick="selectDiagramZone(${idx})">
+            <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="rgba(125, 211, 252, 0.28)" stroke="#bae6fd" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 4}" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700">${z.label}</text>
+          </g>
+        `;
+      });
+
+      // Garis panah pergerakan / umpan
+      data.arrows.forEach((a) => {
+        const isPass = a.type === "pass";
+        svgContent += `
+          <line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}"
+            stroke="${isPass ? "#fde047" : "#7dd3fc"}"
+            stroke-width="3"
+            stroke-dasharray="${isPass ? "none" : "6,4"}"
+            marker-end="url(#${isPass ? "arrow-pass" : "arrow-move"})" />
+        `;
+      });
+
+      // Pion pemain (bisa diklik)
+      data.players.forEach((p, idx) => {
+        const isUs = p.team === "us";
+        svgContent += `
+          <g class="cursor-pointer" onclick="selectDiagramPlayer(${idx})">
+            <circle cx="${p.x}" cy="${p.y}" r="18" fill="${isUs ? "#fbbf24" : "#f43f5e"}" stroke="${isUs ? "#0f172a" : "#ffffff"}" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="${isUs ? "#0f172a" : "#ffffff"}" font-size="11" font-weight="800">${p.role}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = svgContent;
+      document.getElementById("diagram-selected-info").textContent =
+        "Klik lingkaran pemain atau area ruang kosong pada papan taktik untuk melihat peran taktisnya.";
+    }
+
+    function selectDiagramPlayer(idx) {
+      const sportKey = document.getElementById("diagram-sport-select").value;
+      const scenarioKey = document.getElementById("diagram-scenario-select").value;
+      const player = TACTICAL_DIAGRAMS[sportKey][scenarioKey].players[idx];
+      if (player) {
+        document.getElementById("diagram-selected-info").textContent = player.info;
+      }
+    }
+
+    function selectDiagramZone(idx) {
+      const sportKey = document.getElementById("diagram-sport-select").value;
+      const scenarioKey = document.getElementById("diagram-scenario-select").value;
+      const zone = TACTICAL_DIAGRAMS[sportKey][scenarioKey].zones[idx];
+      if (zone) {
+        document.getElementById("diagram-selected-info").textContent = `${zone.label}: ${zone.info}`;
+      }
+    }
+
+    // Bagian 11: Render Skenario Studi Kasus PBL
+    function renderCaseStudies() {
+      const container = document.getElementById("case-studies-container");
+      container.innerHTML = "";
+
+      CASE_STUDIES_DATA.forEach((cs, cIdx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-6";
+
+        let optsHtml = "";
+        cs.options.forEach((opt, oIdx) => {
+          optsHtml += `
+            <button type="button" onclick="chooseCaseOption(${cIdx}, ${oIdx})" class="w-full text-left rounded-xl border border-slate-300 hover:border-blue-500 bg-white hover:bg-blue-50/40 p-3 text-xs sm:text-sm font-semibold text-slate-800 transition cursor-pointer">
+              ${opt.label}
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold px-2.5 py-1">Kasus ${cIdx + 1} • ${cs.sport}</span>
+          </div>
+          <p class="mt-2.5 text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${cs.situation}</p>
+          <div class="mt-3.5 space-y-2 no-print">${optsHtml}</div>
+          <div id="case-result-${cIdx}" class="hidden mt-4 rounded-2xl border p-4 text-xs sm:text-sm space-y-2"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function chooseCaseOption(cIdx, oIdx) {
+      const cs = CASE_STUDIES_DATA[cIdx];
+      const opt = cs.options[oIdx];
+      const resBox = document.getElementById(`case-result-${cIdx}`);
+      resBox.classList.remove("hidden");
+
+      if (opt.correct) {
+        caseSolvedMap[cIdx] = true;
+        resBox.className = "mt-4 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-xs sm:text-sm space-y-2 text-emerald-950";
+      } else {
+        resBox.className = "mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm space-y-2 text-amber-950";
+      }
+
+      resBox.innerHTML = `
+        <div class="font-extrabold">${opt.correct ? "✓ Keputusan Taktis Tepat!" : "△ Bukan Pilihan Paling Efektif"}</div>
+        <p class="leading-relaxed">${opt.feedback}</p>
+        <div class="pt-1 border-t border-black/10"><strong>Alternatif Strategi:</strong> ${cs.alternative}</div>
+        <div><strong>Risiko Kesalahan Pemula:</strong> ${cs.beginnerRisk}</div>
+      `;
+
+      const solvedCount = Object.values(caseSolvedMap).filter(Boolean).length;
+      document.getElementById("case-score-badge").textContent = `Keputusan Tepat: ${solvedCount} / ${CASE_STUDIES_DATA.length} Kasus`;
+    }
+
+    // Bagian 12: Render Langkah Aktivitas Praktik & Penyesuaian Level
+    function setPracticeLevel(level) {
+      currentPracticeLevel = level;
+      document.querySelectorAll(".lvl-btn").forEach((b) => {
+        b.className = "lvl-btn rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer";
+      });
+      const active = document.getElementById(`lvl-${level}`);
+      if (active) {
+        active.className = "lvl-btn rounded-xl bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 shadow cursor-pointer";
+      }
+      renderPracticeSteps();
+    }
+
+    function renderPracticeSteps() {
+      const container = document.getElementById("practice-steps-container");
+      container.innerHTML = "";
+
+      const levelLabelMap = {
+        pemula: "Penyesuaian Pemula / Dasar",
+        menengah: "Penyesuaian Menengah / Campuran",
+        mahir: "Penyesuaian Mahir / Intensitas Tinggi"
+      };
+
+      PRACTICE_STEPS.forEach((step) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5";
+        card.innerHTML = `
+          <h3 class="text-base font-extrabold text-slate-900">${step.title}</h3>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">${step.desc}</p>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="font-bold text-emerald-900">Indikator Keberhasilan</div>
+              <p class="mt-1 text-emerald-950 leading-relaxed">${step.indicator}</p>
+            </div>
+            <div class="rounded-xl bg-blue-50 border border-blue-200 p-3">
+              <div class="font-bold text-blue-900">${levelLabelMap[currentPracticeLevel]}</div>
+              <p class="mt-1 text-blue-950 leading-relaxed">${step.adapt[currentPracticeLevel]}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Bagian 13: LKPD Peserta Didik (Simpan, Ringkasan, Salin, Unduh)
+    function buildLkpdText() {
+      const nama = document.getElementById("lkpd-nama").value.trim() || "(Belum diisi)";
+      const kelas = document.getElementById("lkpd-kelas").value.trim() || "(Belum diisi)";
+      const tanggal = document.getElementById("lkpd-tanggal").value || "(Belum diisi)";
+      const masalah = document.getElementById("lkpd-masalah").value.trim() || "(Belum diisi)";
+      const rencana = document.getElementById("lkpd-rencana").value.trim() || "(Belum diisi)";
+      const pengamatan = document.getElementById("lkpd-pengamatan").value.trim() || "(Belum diisi)";
+      const evaluasi = document.getElementById("lkpd-evaluasi").value.trim() || "(Belum diisi)";
+
+      return [
+        "=== LKPD PESERTA DIDIK — KETERAMPILAN TAKTIS (PJOK KELAS X) ===",
+        `Nama / Kelompok : ${nama}`,
+        `Kelas / Cabor   : ${kelas}`,
+        `Tanggal         : ${tanggal}`,
+        "",
+        "1. Identifikasi Masalah Permainan:",
+        masalah,
+        "",
+        "2. Rencana Taktik Tim:",
+        rencana,
+        "",
+        "3. Hasil Pengamatan Saat Permainan:",
+        pengamatan,
+        "",
+        "4. Evaluasi & Alternatif Strategi:",
+        evaluasi
+      ].join("\n");
+    }
+
+    function updateLkpdPreview() {
+      document.getElementById("lkpd-summary-preview").textContent = buildLkpdText();
+    }
+
+    function saveLkpdData() {
+      try {
+        const data = {
+          nama: document.getElementById("lkpd-nama").value,
+          kelas: document.getElementById("lkpd-kelas").value,
+          tanggal: document.getElementById("lkpd-tanggal").value,
+          masalah: document.getElementById("lkpd-masalah").value,
+          rencana: document.getElementById("lkpd-rencana").value,
+          pengamatan: document.getElementById("lkpd-pengamatan").value,
+          evaluasi: document.getElementById("lkpd-evaluasi").value
+        };
+        localStorage.setItem("pjok_taktis_lkpd", JSON.stringify(data));
+        updateLkpdPreview();
+        showToast("Isian LKPD berhasil disimpan di perangkat ini.");
+      } catch (err) {
+        showToast("Gagal menyimpan LKPD.", false);
+      }
+    }
+
+    function loadLkpdData() {
+      try {
+        const raw = localStorage.getItem("pjok_taktis_lkpd");
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d.nama) document.getElementById("lkpd-nama").value = d.nama;
+          if (d.kelas) document.getElementById("lkpd-kelas").value = d.kelas;
+          if (d.tanggal) document.getElementById("lkpd-tanggal").value = d.tanggal;
+          if (d.masalah) document.getElementById("lkpd-masalah").value = d.masalah;
+          if (d.rencana) document.getElementById("lkpd-rencana").value = d.rencana;
+          if (d.pengamatan) document.getElementById("lkpd-pengamatan").value = d.pengamatan;
+          if (d.evaluasi) document.getElementById("lkpd-evaluasi").value = d.evaluasi;
+        }
+      } catch (err) {
+        // Abaikan jika gagal
+      }
+      document.querySelectorAll(".lkpd-field").forEach((el) => {
+        el.addEventListener("input", updateLkpdPreview);
+      });
+      updateLkpdPreview();
+    }
+
+    function copyLkpdSummary() {
+      updateLkpdPreview();
+      const text = buildLkpdText();
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan LKPD berhasil disalin ke clipboard.");
+      } catch (err) {
+        showToast("Salin manual dari kotak ringkasan di bawah.", false);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function downloadLkpdTxt() {
+      updateLkpdPreview();
+      const text = buildLkpdText();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "LKPD-Keterampilan-Taktis-Kelas-X.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File ringkasan LKPD (.TXT) sedang diunduh.");
+    }
+
+    // Bagian 14: Papan skor simulasi pertandingan
+    function changeTeamScore(team, delta) {
+      if (team === "A") {
+        scoreA = Math.max(0, scoreA + delta);
+        document.getElementById("score-a").textContent = scoreA;
+      } else {
+        scoreB = Math.max(0, scoreB + delta);
+        document.getElementById("score-b").textContent = scoreB;
+      }
+    }
+
+    function resetMatchScore() {
+      scoreA = 0;
+      scoreB = 0;
+      document.getElementById("score-a").textContent = "0";
+      document.getElementById("score-b").textContent = "0";
+      showToast("Skor simulasi pertandingan direset ke 0.");
+    }
+
+    // Bagian 15: Render 10 Pilihan Ganda & 5 Uraian
+    function renderEvaluation() {
+      const pgContainer = document.getElementById("pg-questions-container");
+      pgContainer.innerHTML = "";
+
+      PG_QUESTIONS.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/50 p-4";
+
+        let optsHtml = "";
+        item.options.forEach((optText, oIdx) => {
+          optsHtml += `
+            <label class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 p-2.5 text-xs sm:text-sm text-slate-800 cursor-pointer transition">
+              <input type="radio" name="pg-q-${qIdx}" value="${oIdx}" class="mt-0.5 text-blue-600 focus:ring-blue-500 shrink-0" />
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <p class="text-sm font-bold text-slate-900 leading-snug">${item.q}</p>
+          <div class="mt-2.5 space-y-1.5">${optsHtml}</div>
+          <div id="pg-exp-${qIdx}" class="hidden mt-3 rounded-xl p-3 text-xs sm:text-sm"></div>
+        `;
+        pgContainer.appendChild(card);
+      });
+
+      const essayContainer = document.getElementById("essay-questions-container");
+      essayContainer.innerHTML = "";
+
+      ESSAY_QUESTIONS.forEach((item, eIdx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5";
+        card.innerHTML = `
+          <p class="text-sm font-bold text-slate-900">${item.q}</p>
+          <textarea rows="2" placeholder="Tuliskan jawaban uraianmu di sini..." class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          <button type="button" onclick="toggleEssayRubric(${eIdx})" class="mt-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 cursor-pointer no-print">
+            Tampilkan Kunci / Rubrik Acuan
+          </button>
+          <div id="essay-rubric-${eIdx}" class="hidden mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            ${item.rubric}
+          </div>
+        `;
+        essayContainer.appendChild(card);
+      });
+    }
+
+    function gradeMultipleChoice() {
+      let correctCount = 0;
+      PG_QUESTIONS.forEach((item, qIdx) => {
+        const checked = document.querySelector(`input[name="pg-q-${qIdx}"]:checked`);
+        const expEl = document.getElementById(`pg-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+
+        if (checked && parseInt(checked.value, 10) === item.answer) {
+          correctCount++;
+          expEl.className = "mt-3 rounded-xl p-3 text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-950";
+          expEl.innerHTML = `<strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          const rightOptionLetter = item.options[item.answer];
+          expEl.className = "mt-3 rounded-xl p-3 text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-950";
+          expEl.innerHTML = `<strong>Kurang tepat.</strong> Jawaban benar: <strong>${rightOptionLetter}</strong>. ${item.explanation}`;
+        }
+      });
+
+      const score100 = correctCount * 10;
+      document.getElementById("pg-score-display").textContent = `Skor PG: ${correctCount}/10 (${score100})`;
+      showToast(`Evaluasi PG selesai: ${correctCount} dari 10 benar (Nilai ${score100}).`);
+    }
+
+    function resetMultipleChoice() {
+      PG_QUESTIONS.forEach((_, qIdx) => {
+        document.querySelectorAll(`input[name="pg-q-${qIdx}"]`).forEach((r) => {
+          r.checked = false;
+        });
+        const expEl = document.getElementById(`pg-exp-${qIdx}`);
+        if (expEl) expEl.classList.add("hidden");
+      });
+      document.getElementById("pg-score-display").textContent = "Skor PG: Belum Diperiksa";
+      showToast("Pilihan ganda telah direset.");
+    }
+
+    function toggleEssayRubric(eIdx) {
+      const el = document.getElementById(`essay-rubric-${eIdx}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    // Bagian 17: Simpan refleksi siswa
+    function saveReflection() {
+      try {
+        const data = {
+          memahami: document.getElementById("ref-memahami").value,
+          mengaplikasi: document.getElementById("ref-mengaplikasi").value,
+          merefleksi: document.getElementById("ref-merefleksi").value
+        };
+        localStorage.setItem("pjok_taktis_refleksi", JSON.stringify(data));
+        showToast("Refleksi pembelajaranmu berhasil disimpan.");
+      } catch (err) {
+        showToast("Gagal menyimpan refleksi.", false);
+      }
+    }
+
+    function loadReflection() {
+      try {
+        const raw = localStorage.getItem("pjok_taktis_refleksi");
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d.memahami) document.getElementById("ref-memahami").value = d.memahami;
+          if (d.mengaplikasi) document.getElementById("ref-mengaplikasi").value = d.mengaplikasi;
+          if (d.merefleksi) document.getElementById("ref-merefleksi").value = d.merefleksi;
+        }
+      } catch (err) {
+        // Abaikan jika gagal
+      }
+    }
+
+    // Inisialisasi seluruh komponen saat halaman selesai dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        buildNavigation();
+        updateActiveNavigation();
+        loadTeacherIdentity();
+        renderTujuanPembelajaran();
+        renderPertanyaanPemantik();
+        renderConceptMap();
+        renderTechTacticQuiz();
+        filterPrinciples("all");
+        renderSportsSection9();
+        updateTacticalDiagram();
+        renderCaseStudies();
+        setPracticeLevel("pemula");
+        loadLkpdData();
+        renderEvaluation();
+        loadReflection();
+      } catch (error) {
+        console.error("Terjadi kesalahan saat menginisialisasi media pembelajaran:", error);
+      }
+    });
+  </script>
+</body>
+</html>
